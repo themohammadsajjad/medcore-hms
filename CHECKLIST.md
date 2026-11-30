@@ -47,22 +47,28 @@ be clearly identified as demo or integration-ready.
 
 ## 02. Original Design and Landing Page
 
-- [ ] Original MedCore branding and logo
-- [ ] Clinical colour palette and typography
-- [ ] Reusable design components
-- [ ] Responsive navigation and footer
-- [ ] Immersive 3D-style hospital hero
-- [ ] Scroll-linked parallax backgrounds
-- [ ] Perspective and depth effects
-- [ ] Floating clinical information cards
-- [ ] Mouse-responsive interactions
-- [ ] Animated statistics
-- [ ] Hospital workflow visualization
-- [ ] Interactive department showcase
-- [ ] Role-specific platform previews
-- [ ] Working navigation and calls to action
-- [ ] Responsive mobile layout
-- [ ] Reduced-motion support
+- [x] Original MedCore branding and logo
+- [x] Crimson editorial colour palette and typography
+- [x] Reusable landing page components
+- [x] Responsive navigation and footer
+- [x] Continuous three-beat ECG hero animation
+- [x] ECG pause and resume controls
+- [x] Scroll-linked visual effects
+- [x] Cinematic blood-cell artwork
+- [x] DNA-inspired module explorer
+- [x] All eight interactive module previews
+- [x] Patient care journey timeline
+- [x] All nine role-specific workspace previews
+- [x] Role-specific responsibilities and benefits
+- [x] Public dashboard preview navigation
+- [x] Reduced-motion support
+- [x] Final desktop design approval
+- [ ] Complete mobile and tablet visual audit
+- [ ] Final accessibility and performance audit
+- [ ] Protected dashboard access
+
+Design revision: The original hospital illustration was
+replaced by the approved animated ECG hero.
 
 ## 03. Authentication and Permissions
 
