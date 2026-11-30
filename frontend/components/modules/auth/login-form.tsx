@@ -1,13 +1,15 @@
 'use client';
 
 import { useState } from 'react';
+import { issueDemoOtp, type DemoOtp } from '@/lib/demo-otp';
+import { DemoVerification } from './demo-verification';
 import Link from 'next/link';
 import { authenticateLocalDemo } from '@/services/demo-patients';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { ArrowRight, Eye, EyeOff } from 'lucide-react';
-import type { Role } from '@medcore/types';
+import type { Role, User } from '@medcore/types';
 
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -21,6 +23,9 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
   const router = useRouter();
   const setUser = useAuthStore((state) => state.setUser);
   const [showPassword, setShowPassword] = useState(false);
+  const [mfaEnabled, setMfaEnabled] = useState(false);
+  const [pendingMfa, setPendingMfa] = useState<{ user: User; challenge: DemoOtp } | null>(null);
+  const [mfaError, setMfaError] = useState('');
   const [demoRole, setDemoRole] = useState<Role>(initialRole ?? 'DOCTOR');
 
   const {
@@ -59,6 +64,12 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
         return;
       }
 
+      if (mfaEnabled) {
+        setMfaError('');
+        setPendingMfa({ user, challenge: issueDemoOtp() });
+        setValue('password', '');
+        return;
+      }
       setUser(user);
       router.replace(ROLE_HOME[user.role]);
     } catch {
@@ -76,8 +87,42 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
     );
   }
 
+  if (pendingMfa) {
+    return (
+      <div className="w-full max-w-md [&_input:focus-visible]:ring-editorial-red/30">
+        <p className="text-xs font-semibold tracking-widest text-editorial-red uppercase">
+          Additional verification
+        </p>
+        <h1 className="mt-4 font-editorial text-4xl">Verify your sign-in.</h1>
+        <p className="mt-3 text-sm text-editorial-muted">
+          Optional demo MFA. This is not real multi-factor authentication.
+        </p>
+        {mfaError && (
+          <p role="alert" className="mt-3 text-sm text-editorial-red">
+            {mfaError}
+          </p>
+        )}
+        <DemoVerification
+          initialChallenge={pendingMfa.challenge}
+          onCancel={() => {
+            setPendingMfa(null);
+            setMfaError('');
+          }}
+          onVerified={() => {
+            try {
+              setUser(pendingMfa.user);
+              router.replace(ROLE_HOME[pendingMfa.user.role]);
+            } catch {
+              setMfaError('Session storage is unavailable.');
+            }
+          }}
+        />
+      </div>
+    );
+  }
+
   return (
-    <div className="w-full max-w-md">
+    <div className="w-full max-w-md [&_input:focus-visible]:border-editorial-red [&_input:focus-visible]:ring-editorial-red/30">
       <p className="text-xs font-semibold tracking-widest text-editorial-red uppercase">
         Workspace access
       </p>
@@ -155,6 +200,20 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
         >
           Sign in <ArrowRight className="size-4" />
         </Button>
+        <label className="flex items-center gap-2 text-sm text-editorial-muted">
+          <input
+            type="checkbox"
+            checked={mfaEnabled}
+            onChange={(event) => setMfaEnabled(event.target.checked)}
+          />{' '}
+          Try additional verification (demo MFA)
+        </label>
+        <Link
+          href="/forgot-password"
+          className="inline-block text-sm font-semibold text-editorial-red underline"
+        >
+          Forgot password?
+        </Link>
       </form>
       <p className="mt-5 text-sm text-editorial-muted">
         New patient?{' '}

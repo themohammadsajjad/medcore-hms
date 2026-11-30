@@ -97,3 +97,21 @@ export async function authenticateLocalDemo(email: string, password: string): Pr
     return null;
   return publicUser(patient);
 }
+
+// Only locally registered patients can change their disposable demo password.
+// The nine preset accounts remain immutable. The real reset endpoint must verify its own challenge.
+export async function resetLocalDemoPassword(email: string, password: string) {
+  if (!DEMO_ENABLED || password.length < 8 || password.length > 128) return false;
+  const patients = readPatients();
+  const patient = patients.find((item) => item.email === email.trim().toLowerCase());
+  if (!patient) return false;
+  const salt = toHex(crypto.getRandomValues(new Uint8Array(16)));
+  const verifier = await passwordVerifier(password, salt);
+  sessionStorage.setItem(
+    KEY,
+    JSON.stringify(
+      readPatients().map((item) => (item.id === patient.id ? { ...item, salt, verifier } : item)),
+    ),
+  );
+  return true;
+}

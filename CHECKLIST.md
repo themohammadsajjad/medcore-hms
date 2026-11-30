@@ -76,9 +76,9 @@ replaced by the approved animated ECG hero.
 - [x] Registration (demo frontend)
 - [x] Six-digit email OTP verification (demo frontend)
 - [x] Phone OTP verification (demo frontend)
-- [ ] Forgot password
-- [ ] Reset password
-- [ ] MFA interface
+- [x] Forgot password (demo frontend)
+- [x] Reset password (demo frontend)
+- [x] MFA interface (demo frontend)
 - [x] Logout (demo frontend)
 - [ ] Current user profile
 - [ ] Access and refresh token integration
@@ -139,6 +139,23 @@ require backend enforcement.
 - [x] 53/53 automated tests passed locally
 - [ ] OTP resend browser verification
 - [ ] Production email and SMS integration
+
+### Step 10B.2 — Recovery and MFA verification
+
+- [x] Registered patient password recovery
+- [x] Six-digit recovery OTP
+- [x] Recovery code validation
+- [x] Password reset and confirmation
+- [x] Old password rejection after reset
+- [x] Optional demo MFA verification
+- [x] MFA cancellation
+- [x] Recovery form hydration guard
+- [x] Recovery tests passed 3/3
+- [x] Repeated recovery tests passed 5/5
+- [x] Complete regression suite passed 56/56
+- [ ] Production authentication API integration
+- [ ] Complete authentication accessibility audit
+- [ ] Shared JavaScript bundle optimization
 
 ## 04. Role Dashboards and Administration
 
