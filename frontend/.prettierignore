@@ -5,3 +5,6 @@ coverage
 playwright-report
 test-results
 pnpm-lock.yaml
+
+components/ui/
+next-env.d.ts

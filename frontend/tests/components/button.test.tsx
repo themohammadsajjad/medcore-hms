@@ -8,9 +8,7 @@ describe('Button', () => {
   it('renders an accessible button', () => {
     render(<Button>Book appointment</Button>);
 
-    expect(
-      screen.getByRole('button', { name: 'Book appointment' }),
-    ).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Book appointment' })).toBeInTheDocument();
   });
 
   it('handles click events', async () => {
@@ -18,9 +16,7 @@ describe('Button', () => {
 
     render(<Button onClick={onClick}>Continue</Button>);
 
-    await userEvent.click(
-      screen.getByRole('button', { name: 'Continue' }),
-    );
+    await userEvent.click(screen.getByRole('button', { name: 'Continue' }));
 
     expect(onClick).toHaveBeenCalledTimes(1);
   });
@@ -28,8 +24,6 @@ describe('Button', () => {
   it('supports disabled state', () => {
     render(<Button disabled>Submit</Button>);
 
-    expect(
-      screen.getByRole('button', { name: 'Submit' }),
-    ).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Submit' })).toBeDisabled();
   });
 });

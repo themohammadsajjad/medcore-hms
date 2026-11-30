@@ -15,10 +15,7 @@ module.exports = {
   moduleNameMapper: {
     '^@/(.*)$': '<rootDir>/$1',
   },
-  collectCoverageFrom: [
-    'lib/**/*.ts',
-    'types/**/*.ts',
-  ],
+  collectCoverageFrom: ['lib/**/*.ts', 'types/**/*.ts'],
   coverageDirectory: 'coverage',
   coverageReporters: ['text', 'html', 'lcov'],
   clearMocks: true,
