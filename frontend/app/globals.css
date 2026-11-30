@@ -124,3 +124,54 @@
     @apply bg-background text-foreground;
   }
 }
+
+/* MedCore clinical design tokens */
+@theme {
+  --color-clinical-ocean: #0b1929;
+  --color-clinical-navy: #102c40;
+  --color-clinical-teal: #0d9488;
+  --color-clinical-mint: #5eead4;
+  --color-clinical-ice: #f3f8fc;
+  --color-clinical-silver: #dce7ef;
+}
+
+:root {
+  --background: #f3f8fc;
+  --foreground: #0b1929;
+  --primary: #0f766e;
+  --primary-foreground: #ffffff;
+  --card: #ffffff;
+  --card-foreground: #0b1929;
+  --border: #dce7ef;
+  --ring: #0d9488;
+  --muted: #eaf1f6;
+  --muted-foreground: #475569;
+  --sidebar: #ffffff;
+  --sidebar-primary: #0f766e;
+  --sidebar-primary-foreground: #ffffff;
+  --chart-1: #0d9488;
+  --chart-2: #2563eb;
+  --chart-3: #d97706;
+  --chart-4: #7c3aed;
+  --chart-5: #db2777;
+}
+
+/* MedCore public website palette */
+@theme {
+  --color-pulse-forest: #102d29;
+  --color-pulse-emerald: #286452;
+  --color-pulse-mint: #c4f9d2;
+  --color-pulse-sage: #e0f0e4;
+  --color-pulse-ivory: #f5f8f4;
+}
+
+/* Editorial public website palette; dashboard tokens remain unchanged. */
+@theme {
+  --color-editorial-paper: #faf9f7;
+  --color-editorial-ink: #201c1c;
+  --color-editorial-red: #b91e2c;
+  --color-editorial-blush: #f8eded;
+  --color-editorial-line: #ded5d2;
+  --color-editorial-muted: #655c5b;
+  --font-editorial: Georgia, 'Times New Roman', serif;
+}
