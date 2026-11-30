@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import type { User } from '@medcore/types';
-import { DEMO_ENABLED, DEMO_USERS } from '@/constants/demo-users';
+import { DEMO_ENABLED } from '@/constants/demo-users';
+import { findDemoUser } from '@/services/demo-patients';
 
 const SESSION_KEY = 'medcore-demo-session';
 const SESSION_DURATION = 30 * 60 * 1000;
@@ -22,7 +23,7 @@ export const useAuthStore = create<AuthState>((set) => ({
   setUser: (user) => {
     if (!DEMO_ENABLED) return;
 
-    const account = DEMO_USERS.find((item) => item.id === user.id);
+    const account = findDemoUser(user.id);
 
     if (!account) return;
 
@@ -40,7 +41,7 @@ export const useAuthStore = create<AuthState>((set) => ({
       if (DEMO_ENABLED && raw) {
         const session = JSON.parse(raw);
 
-        const account = DEMO_USERS.find((item) => item.id === session.userId);
+        const account = findDemoUser(session.userId);
 
         if (
           account &&

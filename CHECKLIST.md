@@ -73,9 +73,9 @@ replaced by the approved animated ECG hero.
 ## 03. Authentication and Permissions
 
 - [x] Login (demo frontend)
-- [ ] Registration
-- [ ] Six-digit email OTP verification
-- [ ] Phone OTP verification
+- [x] Registration (demo frontend)
+- [x] Six-digit email OTP verification (demo frontend)
+- [x] Phone OTP verification (demo frontend)
 - [ ] Forgot password
 - [ ] Reset password
 - [ ] MFA interface
@@ -126,6 +126,19 @@ Production authentication and authorization require backend enforcement.
 
 Production authentication and authorization
 require backend enforcement.
+
+### Step 10B.1 — Registration verification
+
+- [x] Patient-only registration
+- [x] Email and phone verification workflow
+- [x] Duplicate email rejection
+- [x] OTP expiry and attempt-limit unit tests
+- [x] Registered patient login
+- [x] Registered patient session persistence
+- [x] Cross-role access denial
+- [x] 53/53 automated tests passed locally
+- [ ] OTP resend browser verification
+- [ ] Production email and SMS integration
 
 ## 04. Role Dashboards and Administration
 

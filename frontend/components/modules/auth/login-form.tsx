@@ -1,6 +1,8 @@
 'use client';
 
 import { useState } from 'react';
+import Link from 'next/link';
+import { authenticateLocalDemo } from '@/services/demo-patients';
 import { useRouter } from 'next/navigation';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
@@ -11,7 +13,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { ROLES, ROLE_HOME } from '@/constants/roles';
-import { DEMO_ENABLED, DEMO_PASSWORD, DEMO_USERS, authenticateDemo } from '@/constants/demo-users';
+import { DEMO_ENABLED, DEMO_PASSWORD, DEMO_USERS } from '@/constants/demo-users';
 import { loginSchema, type LoginValues } from '@/lib/auth-validation';
 import { useAuthStore } from '@/store/auth-store';
 
@@ -27,7 +29,7 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
     setValue,
     setError,
     clearErrors,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -46,17 +48,17 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
     clearErrors('root');
   }
 
-  function onSubmit(values: LoginValues) {
-    const user = authenticateDemo(values.email, values.password);
-
-    if (!user) {
-      setError('root', {
-        message: 'Invalid email or password.',
-      });
-      return;
-    }
-
+  async function onSubmit(values: LoginValues) {
     try {
+      const user = await authenticateLocalDemo(values.email, values.password);
+
+      if (!user) {
+        setError('root', {
+          message: 'Invalid email or password.',
+        });
+        return;
+      }
+
       setUser(user);
       router.replace(ROLE_HOME[user.role]);
     } catch {
@@ -148,11 +150,18 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
 
         <Button
           type="submit"
+          disabled={isSubmitting}
           className="h-12 w-full rounded-full bg-editorial-red text-white hover:bg-red-800"
         >
           Sign in <ArrowRight className="size-4" />
         </Button>
       </form>
+      <p className="mt-5 text-sm text-editorial-muted">
+        New patient?{' '}
+        <Link href="/register" className="font-semibold text-editorial-red underline">
+          Create patient account
+        </Link>
+      </p>
 
       <div className="mt-8 rounded-2xl border border-editorial-line bg-editorial-blush p-5">
         <p className="text-sm font-semibold text-editorial-ink">Try a demo account</p>

@@ -14,9 +14,9 @@ export const metadata: Metadata = {
 export default async function LoginPage({
   searchParams,
 }: {
-  searchParams: Promise<{ role?: string }>;
+  searchParams: Promise<{ role?: string; registered?: string }>;
 }) {
-  const { role } = await searchParams;
+  const { role, registered } = await searchParams;
 
   const initialRole =
     role && Object.prototype.hasOwnProperty.call(ROLES, role) ? (role as Role) : undefined;
@@ -69,7 +69,17 @@ export default async function LoginPage({
         </section>
 
         <section className="flex items-center justify-center px-2 py-10 lg:p-12">
-          <LoginForm initialRole={initialRole} />
+          <div className="w-full max-w-md">
+            {registered === '1' && (
+              <p
+                role="status"
+                className="mb-5 rounded-xl bg-emerald-50 p-4 text-sm text-emerald-900"
+              >
+                Demo registration complete. Sign in using your new fictional credentials.
+              </p>
+            )}
+            <LoginForm initialRole={initialRole} />
+          </div>
         </section>
       </main>
     </div>
