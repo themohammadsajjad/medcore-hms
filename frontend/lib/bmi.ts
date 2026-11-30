@@ -1,13 +1,5 @@
-export function calculateBMI(
-  weightKg: number,
-  heightCm: number,
-): number | null {
-  if (
-    !Number.isFinite(weightKg) ||
-    !Number.isFinite(heightCm) ||
-    weightKg <= 0 ||
-    heightCm <= 0
-  ) {
+export function calculateBMI(weightKg: number, heightCm: number): number | null {
+  if (!Number.isFinite(weightKg) || !Number.isFinite(heightCm) || weightKg <= 0 || heightCm <= 0) {
     return null;
   }
 
