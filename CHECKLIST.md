@@ -72,24 +72,111 @@ replaced by the approved animated ECG hero.
 
 ## 03. Authentication and Permissions
 
-- [ ] Login
-- [ ] Registration
-- [ ] Six-digit email OTP verification
-- [ ] Phone OTP verification
-- [ ] Forgot password
-- [ ] Reset password
-- [ ] MFA interface
-- [ ] Logout
-- [ ] Current user profile
+- [x] Login (demo frontend)
+- [x] Registration (demo frontend)
+- [x] Six-digit email OTP verification (demo frontend)
+- [x] Phone OTP verification (demo frontend)
+- [x] Forgot password (demo frontend)
+- [x] Reset password (demo frontend)
+- [x] MFA interface (demo frontend)
+- [x] Logout (demo frontend)
+- [x] Current user profile (read-only demo)
 - [ ] Access and refresh token integration
-- [ ] Session expiry handling
-- [ ] Permission matrix
-- [ ] Role-aware navigation
-- [ ] Protected routes
-- [ ] Unauthorized access page
+- [x] Session expiry handling (demo frontend)
+- [x] Permission matrix (frontend foundation)
+- [x] Role-aware navigation
+- [x] Protected routes (demo frontend)
+- [x] Unauthorized access page (demo frontend)
 - [ ] Tenant-scoped demo data
 - [ ] Patient ownership restrictions
 - [ ] Validation and error states
+
+### Authentication checkpoint — Step 10A
+
+- [x] Nine fictional demo accounts
+- [x] Nine dashboard entry routes
+- [x] Session persistence and expiry
+- [x] Invalid credentials rejection
+- [x] Cross-role UI access restrictions
+- [x] Logout and session removal
+- [x] Workspace preview to login navigation
+- [x] 14 authentication E2E tests
+- [x] 46/46 regression tests passed
+- [x] Patient journey repeated test passed 5/5
+- [ ] Login visual and accessibility audit
+
+Frontend demo authentication only.
+Production authentication and authorization require backend enforcement.
+
+### Step 10A — Final verification
+
+- [x] Nine fictional demo accounts
+- [x] Nine dashboard entry routes
+- [x] Login form validation
+- [x] Session persistence and expiry
+- [x] Cross-role UI access restrictions
+- [x] Logout and session removal
+- [x] Direct navbar login access
+- [x] Desktop and mobile login navigation
+- [x] 320px mobile overflow correction
+- [x] 46/46 regression tests passed
+- [x] Mobile repeated tests passed 6/6
+- [x] Patient journey repeated tests passed 5/5
+- [ ] Complete visual and accessibility audit
+
+Production authentication and authorization
+require backend enforcement.
+
+### Step 10B.1 — Registration verification
+
+- [x] Patient-only registration
+- [x] Email and phone verification workflow
+- [x] Duplicate email rejection
+- [x] OTP expiry and attempt-limit unit tests
+- [x] Registered patient login
+- [x] Registered patient session persistence
+- [x] Cross-role access denial
+- [x] 53/53 automated tests passed locally
+- [ ] OTP resend browser verification
+- [ ] Production email and SMS integration
+
+### Step 10B.2 — Recovery and MFA verification
+
+- [x] Registered patient password recovery
+- [x] Six-digit recovery OTP
+- [x] Recovery code validation
+- [x] Password reset and confirmation
+- [x] Old password rejection after reset
+- [x] Optional demo MFA verification
+- [x] MFA cancellation
+- [x] Recovery form hydration guard
+- [x] Recovery tests passed 3/3
+- [x] Repeated recovery tests passed 5/5
+- [x] Complete regression suite passed 56/56
+- [ ] Production authentication API integration
+- [ ] Complete authentication accessibility audit
+- [ ] Shared JavaScript bundle optimization
+
+### Step 10C — Dashboard framework verification
+
+- [x] Shared responsive dashboard framework
+- [x] Nine role-specific navigation menus
+- [x] Collapsible sidebar interaction
+- [x] Active module highlighting
+- [x] Dashboard header and breadcrumbs
+- [x] Current user profile interface
+- [x] Notification center interface
+- [x] Frontend permission matrix
+- [x] Hospital scope utility
+- [x] Patient ownership utility
+- [x] Login readiness guard
+- [x] 66/66 local automated tests passed
+- [x] Desktop expanded dashboard visual review
+- [ ] Collapsed sidebar visual review
+- [ ] Mobile dashboard visual review
+- [ ] Complete accessibility audit
+- [ ] Backend-enforced authorization
+- [ ] Functional clinical module integration
 
 ## 04. Role Dashboards and Administration
 
