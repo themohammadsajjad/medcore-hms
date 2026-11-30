@@ -22,6 +22,7 @@ export default defineConfig({
 
   webServer: {
     command: 'pnpm dev --port 3100',
+    env: { NEXT_PUBLIC_APP_MODE: 'demo' },
     url: 'http://localhost:3100',
     reuseExistingServer: !process.env.CI,
     timeout: 120000,

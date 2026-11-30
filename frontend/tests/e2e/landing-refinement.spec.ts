@@ -30,7 +30,13 @@ test('patient journey exposes all four ordered stages with reduced motion', asyn
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/');
   const stages = page.getByRole('list', { name: 'Patient care stages' });
-  await stages.scrollIntoViewIfNeeded();
+  await expect(stages).toBeVisible();
+  await expect(stages.getByRole('heading')).toHaveText([
+    'Register',
+    'Consult',
+    'Coordinate',
+    'Complete',
+  ]);
   await expect(stages.getByRole('listitem')).toHaveCount(4);
   for (const title of ['Register', 'Consult', 'Coordinate', 'Complete']) {
     await expect(stages.getByRole('heading', { name: title, exact: true })).toBeVisible();

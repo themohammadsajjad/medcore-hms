@@ -316,7 +316,7 @@ export function LandingPage() {
         Skip to content
       </a>
       <header className="sticky top-0 z-40 border-b border-editorial-line bg-editorial-paper/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-4 px-6 sm:px-12 lg:px-16">
+        <div className="mx-auto flex h-[72px] max-w-[1440px] items-center justify-between gap-2 px-3 sm:gap-4 sm:px-12 lg:px-16">
           <Brand />
           <nav aria-label="Main navigation" className="hidden items-center gap-7 lg:flex">
             {nav.map((item) => (
@@ -331,10 +331,10 @@ export function LandingPage() {
             ))}
           </nav>
           <a
-            href="#workspaces"
-            className={`hidden items-center gap-3 rounded-full bg-editorial-ink px-5 py-3 text-xs font-semibold text-white transition-colors hover:bg-editorial-red lg:flex ${focus}`}
+            href="/login"
+            className={`ml-auto inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-full bg-editorial-red px-3 py-2.5 text-xs font-semibold text-white transition-colors hover:bg-[#8e1522] sm:px-5 lg:ml-0 ${focus}`}
           >
-            Explore workspaces <ArrowUpRight className="size-4" />
+            Login <ArrowUpRight aria-hidden="true" className="hidden size-4 sm:block" />
           </a>
           <button
             type="button"
@@ -342,7 +342,7 @@ export function LandingPage() {
             aria-expanded={menu}
             aria-controls="mobile-navigation"
             onClick={() => setMenu(!menu)}
-            className={`rounded-full border border-editorial-line p-3 lg:hidden ${focus}`}
+            className={`flex size-11 shrink-0 items-center justify-center rounded-full border border-editorial-line lg:hidden ${focus}`}
           >
             {menu ? <X className="size-5" /> : <Menu className="size-5" />}
           </button>

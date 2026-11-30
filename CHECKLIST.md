@@ -72,24 +72,60 @@ replaced by the approved animated ECG hero.
 
 ## 03. Authentication and Permissions
 
-- [ ] Login
+- [x] Login (demo frontend)
 - [ ] Registration
 - [ ] Six-digit email OTP verification
 - [ ] Phone OTP verification
 - [ ] Forgot password
 - [ ] Reset password
 - [ ] MFA interface
-- [ ] Logout
+- [x] Logout (demo frontend)
 - [ ] Current user profile
 - [ ] Access and refresh token integration
-- [ ] Session expiry handling
+- [x] Session expiry handling (demo frontend)
 - [ ] Permission matrix
 - [ ] Role-aware navigation
-- [ ] Protected routes
-- [ ] Unauthorized access page
+- [x] Protected routes (demo frontend)
+- [x] Unauthorized access page (demo frontend)
 - [ ] Tenant-scoped demo data
 - [ ] Patient ownership restrictions
 - [ ] Validation and error states
+
+### Authentication checkpoint — Step 10A
+
+- [x] Nine fictional demo accounts
+- [x] Nine dashboard entry routes
+- [x] Session persistence and expiry
+- [x] Invalid credentials rejection
+- [x] Cross-role UI access restrictions
+- [x] Logout and session removal
+- [x] Workspace preview to login navigation
+- [x] 14 authentication E2E tests
+- [x] 46/46 regression tests passed
+- [x] Patient journey repeated test passed 5/5
+- [ ] Login visual and accessibility audit
+
+Frontend demo authentication only.
+Production authentication and authorization require backend enforcement.
+
+### Step 10A — Final verification
+
+- [x] Nine fictional demo accounts
+- [x] Nine dashboard entry routes
+- [x] Login form validation
+- [x] Session persistence and expiry
+- [x] Cross-role UI access restrictions
+- [x] Logout and session removal
+- [x] Direct navbar login access
+- [x] Desktop and mobile login navigation
+- [x] 320px mobile overflow correction
+- [x] 46/46 regression tests passed
+- [x] Mobile repeated tests passed 6/6
+- [x] Patient journey repeated tests passed 5/5
+- [ ] Complete visual and accessibility audit
+
+Production authentication and authorization
+require backend enforcement.
 
 ## 04. Role Dashboards and Administration
 

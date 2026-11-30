@@ -45,6 +45,13 @@ export default async function WorkspacePreviewPage({
         <div className="mt-8 rounded-2xl border border-editorial-line bg-white p-5 sm:p-8">
           <h2 className="font-editorial text-2xl">Your planned workspace</h2>
           <WorkspaceSummary role={selected} showLink={false} />
+          <Link
+            href={`/login?role=${selected}`}
+            className="mt-6 inline-flex items-center rounded-full bg-editorial-red px-6 py-3 text-sm font-semibold text-white hover:bg-red-800"
+          >
+            Sign in to {ROLES[selected]} workspace
+          </Link>
+
           <p className="mt-6 border-t border-editorial-line pt-4 text-sm leading-6 text-editorial-muted">
             This is a public preview of planned capabilities. It contains no patient records or
             authenticated functionality. Access to the actual dashboard will require sign-in and
