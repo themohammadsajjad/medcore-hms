@@ -36,12 +36,14 @@ be clearly identified as demo or integration-ready.
 - [x] pnpm workspace setup
 - [x] Initial frontend smoke test
 - [ ] Verify complete PRD folder structure
-- [ ] Shared TypeScript API contracts
-- [ ] Environment variable configuration
-- [ ] GitHub repository and CI/CD
-- [ ] TanStack Query provider
-- [ ] Zustand domain stores
-- [ ] Sentry privacy-safe configuration
+- [x] Shared TypeScript API contracts
+- [x] Environment variable configuration
+- [x] GitHub repository and automated CI
+- [ ] Branch protection configuration
+- [ ] Complete deployment configuration
+- [x] TanStack Query provider
+- [x] Zustand domain stores
+- [x] Sentry privacy-safe configuration
 
 ## 02. Original Design and Landing Page
 
