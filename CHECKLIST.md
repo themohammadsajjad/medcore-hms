@@ -80,11 +80,11 @@ replaced by the approved animated ECG hero.
 - [x] Reset password (demo frontend)
 - [x] MFA interface (demo frontend)
 - [x] Logout (demo frontend)
-- [ ] Current user profile
+- [x] Current user profile (read-only demo)
 - [ ] Access and refresh token integration
 - [x] Session expiry handling (demo frontend)
-- [ ] Permission matrix
-- [ ] Role-aware navigation
+- [x] Permission matrix (frontend foundation)
+- [x] Role-aware navigation
 - [x] Protected routes (demo frontend)
 - [x] Unauthorized access page (demo frontend)
 - [ ] Tenant-scoped demo data
@@ -156,6 +156,27 @@ require backend enforcement.
 - [ ] Production authentication API integration
 - [ ] Complete authentication accessibility audit
 - [ ] Shared JavaScript bundle optimization
+
+### Step 10C — Dashboard framework verification
+
+- [x] Shared responsive dashboard framework
+- [x] Nine role-specific navigation menus
+- [x] Collapsible sidebar interaction
+- [x] Active module highlighting
+- [x] Dashboard header and breadcrumbs
+- [x] Current user profile interface
+- [x] Notification center interface
+- [x] Frontend permission matrix
+- [x] Hospital scope utility
+- [x] Patient ownership utility
+- [x] Login readiness guard
+- [x] 66/66 local automated tests passed
+- [x] Desktop expanded dashboard visual review
+- [ ] Collapsed sidebar visual review
+- [ ] Mobile dashboard visual review
+- [ ] Complete accessibility audit
+- [ ] Backend-enforced authorization
+- [ ] Functional clinical module integration
 
 ## 04. Role Dashboards and Administration
 

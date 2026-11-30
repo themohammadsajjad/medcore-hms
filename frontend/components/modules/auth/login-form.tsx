@@ -22,6 +22,7 @@ import { useAuthStore } from '@/store/auth-store';
 export function LoginForm({ initialRole }: { initialRole?: Role }) {
   const router = useRouter();
   const setUser = useAuthStore((state) => state.setUser);
+  const ready = useAuthStore((state) => state.ready);
   const [showPassword, setShowPassword] = useState(false);
   const [mfaEnabled, setMfaEnabled] = useState(false);
   const [pendingMfa, setPendingMfa] = useState<{ user: User; challenge: DemoOtp } | null>(null);
@@ -140,6 +141,7 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
           <Label htmlFor="email">Email address</Label>
           <Input
             id="email"
+            disabled={!ready || isSubmitting}
             type="email"
             autoComplete="username"
             placeholder="you@example.com"
@@ -162,6 +164,7 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
           <div className="relative">
             <Input
               id="password"
+              disabled={!ready || isSubmitting}
               type={showPassword ? 'text' : 'password'}
               autoComplete="current-password"
               aria-invalid={!!errors.password}
@@ -195,7 +198,7 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
 
         <Button
           type="submit"
-          disabled={isSubmitting}
+          disabled={!ready || isSubmitting}
           className="h-12 w-full rounded-full bg-editorial-red text-white hover:bg-red-800"
         >
           Sign in <ArrowRight className="size-4" />
@@ -204,6 +207,7 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
           <input
             type="checkbox"
             checked={mfaEnabled}
+            disabled={!ready || isSubmitting}
             onChange={(event) => setMfaEnabled(event.target.checked)}
           />{' '}
           Try additional verification (demo MFA)
@@ -231,6 +235,7 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
 
         <select
           id="demo-role"
+          disabled={!ready || isSubmitting}
           value={demoRole}
           onChange={(event) => setDemoRole(event.target.value as Role)}
           className="mt-2 h-11 w-full rounded-lg border bg-white px-3 text-sm"
@@ -246,6 +251,7 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
           type="button"
           variant="outline"
           onClick={fillDemoCredentials}
+          disabled={!ready || isSubmitting}
           className="mt-3 w-full bg-white"
         >
           Use demo credentials

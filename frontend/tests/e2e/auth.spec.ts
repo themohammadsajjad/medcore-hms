@@ -14,8 +14,22 @@ const accounts = [
 
 async function signIn(page: Page, role: string) {
   await page.goto('/login');
-  await page.getByLabel('Demo role').selectOption(role);
-  await page.getByRole('button', { name: 'Use demo credentials' }).click();
+  const selector = page.getByLabel('Demo role');
+  await expect(selector).toBeEnabled();
+  await selector.selectOption(role);
+  await expect(selector).toHaveValue(role);
+
+  await page
+    .getByRole('button', {
+      name: 'Use demo credentials',
+    })
+    .click();
+
+  await expect(page.getByLabel('Email address')).toHaveValue(
+    role.toLowerCase().replaceAll('_', '.') + '@medcore.example',
+  );
+
+  await expect(page.getByLabel('Password', { exact: true })).toHaveValue('MedCoreDemo@2026');
   await page.getByRole('button', { name: 'Sign in', exact: true }).click();
 }
 
