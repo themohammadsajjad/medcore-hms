@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import { AdminWorkspace, isAdminWorkspace } from './admin-workspace';
 import { useEffect } from 'react';
 import {
   Activity,
@@ -380,6 +381,8 @@ export function DashboardShell({
                       </ul>
                     )}
                   </section>
+                ) : isAdminWorkspace(user, section) ? (
+                  <AdminWorkspace key={user.id + section} user={user} section={section} />
                 ) : (
                   <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-8">
                     <p className="text-xs font-semibold tracking-widest text-editorial-red uppercase">
