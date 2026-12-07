@@ -1,4 +1,5 @@
 import type { User } from '@medcore/types';
+import type { Availability } from '@/lib/appointment-demo';
 import { z } from 'zod';
 import { createDemoHms, type DemoAppointment } from '@/lib/demo-hms';
 
@@ -38,6 +39,7 @@ export interface AuditRecord {
   actorId: string;
 }
 export interface AdminData extends ReturnType<typeof createDemoHms> {
+  availability?: Availability[];
   staff: StaffRecord[];
   beds: BedRecord[];
   subscriptions: SubscriptionRecord[];

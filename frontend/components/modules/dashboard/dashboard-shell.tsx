@@ -1,6 +1,8 @@
 'use client';
 
 import Link from 'next/link';
+import { AppointmentWorkspace } from './appointment-workspace';
+import { AppointmentOverview } from './appointment-overview';
 import { AdminWorkspace, isAdminWorkspace } from './admin-workspace';
 import { useEffect } from 'react';
 import {
@@ -294,6 +296,7 @@ export function DashboardShell({
                     </article>
                   ))}
                 </section>
+                <AppointmentOverview user={user} />
                 <section aria-label="Planned capabilities" className="mt-8">
                   <h2 className="text-lg font-semibold">Your workspace capabilities</h2>
                   <div className="mt-4 grid gap-4 md:grid-cols-3">
@@ -381,6 +384,8 @@ export function DashboardShell({
                       </ul>
                     )}
                   </section>
+                ) : section === 'appointments' || section === 'availability' ? (
+                  <AppointmentWorkspace key={user.id + section} user={user} section={section} />
                 ) : isAdminWorkspace(user, section) ? (
                   <AdminWorkspace key={user.id + section} user={user} section={section} />
                 ) : (
