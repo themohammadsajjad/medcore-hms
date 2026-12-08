@@ -1,6 +1,6 @@
 import { z } from 'zod';
 import type { User } from '@medcore/types';
-import { DEMO_ENABLED, DEMO_USERS, authenticateDemo } from '@/constants/demo-users';
+import { DEMO_ENABLED, DEMO_ACCOUNTS, authenticateDemo } from '@/constants/demo-users';
 import type { RegistrationValues } from '@/lib/auth-validation';
 
 const KEY = 'medcore-demo-patients';
@@ -33,7 +33,7 @@ function publicUser({ id, name, email, role, hospitalId }: DemoPatient): User {
 
 export function findDemoUser(id: string): User | undefined {
   if (!DEMO_ENABLED) return undefined;
-  const preset = DEMO_USERS.find((user) => user.id === id);
+  const preset = DEMO_ACCOUNTS.find((user) => user.id === id);
   if (preset) return preset;
   const patient = readPatients().find((user) => user.id === id);
   return patient ? publicUser(patient) : undefined;
@@ -59,7 +59,7 @@ async function passwordVerifier(password: string, salt: string) {
 
 function emailExists(email: string) {
   return (
-    DEMO_USERS.some((user) => user.email === email) ||
+    DEMO_ACCOUNTS.some((user) => user.email === email) ||
     readPatients().some((user) => user.email === email)
   );
 }
@@ -99,7 +99,7 @@ export async function authenticateLocalDemo(email: string, password: string): Pr
 }
 
 // Only locally registered patients can change their disposable demo password.
-// The nine preset accounts remain immutable. The real reset endpoint must verify its own challenge.
+// The preset accounts remain immutable. The real reset endpoint must verify its own challenge.
 export async function resetLocalDemoPassword(email: string, password: string) {
   if (!DEMO_ENABLED || password.length < 8 || password.length > 128) return false;
   const patients = readPatients();

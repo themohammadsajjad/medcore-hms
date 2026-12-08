@@ -29,6 +29,12 @@ const vitals = z
     weight: z.coerce.number().min(0.5).max(400),
   })
   .refine((v) => v.systolic > v.diastolic, 'Systolic must exceed diastolic.');
+export const FAMILY_HISTORY_FLAGS = [
+  'Diabetes',
+  'Hypertension',
+  'Cancer',
+  'Cardiac disease',
+] as const;
 export const encounterSchema = z.object({
   complaint: short,
   symptoms: note,
@@ -51,6 +57,7 @@ export const encounterSchema = z.object({
   vaccineDate: z.string().max(10),
   nextDue: z.string().max(10),
   familyHistory: note,
+  familyHistoryFlags: z.array(z.enum(FAMILY_HISTORY_FLAGS)).max(4).optional(),
 });
 export interface Encounter extends ClinicalScope, z.infer<typeof encounterSchema> {
   appointmentId: string;
@@ -101,6 +108,7 @@ export interface LabOrder extends ClinicalScope {
   status: 'ORDERED' | 'SAMPLE_COLLECTED' | 'RESULT_ENTERED' | 'APPROVED';
   attachment?: Attachment;
   approvedBy?: string;
+  approvedAt?: string;
 }
 export interface ClinicalData {
   encounters: Encounter[];
@@ -276,6 +284,9 @@ const resultSchema = z
     upper: z.coerce.number().finite(),
   })
   .refine((v) => v.lower <= v.upper, 'Invalid reference range.');
+export function canApproveLab(user: User): boolean {
+  return user.role === 'LAB_TECHNICIAN' && user.labApproval === true && !!user.hospitalId;
+}
 export function advanceLab(
   data: AdminData,
   user: User,
@@ -283,9 +294,12 @@ export function advanceLab(
   action: 'collect' | 'result' | 'approve',
   raw: unknown,
   attachment?: Attachment,
+  at = new Date().toISOString(),
 ): AdminData {
   if (user.role !== 'LAB_TECHNICIAN' && !(user.role === 'RECEPTIONIST' && action === 'collect'))
     throw new Error('Access denied.');
+  if (action === 'approve' && !canApproveLab(user))
+    throw new Error('Senior laboratory approval required.');
   const c = clinical(data);
   const row = clinicalVisible(user, c.labOrders).find((r) => r.id === id);
   if (!row) throw new Error('Order not found.');
@@ -293,6 +307,15 @@ export function advanceLab(
   if (action === 'collect' && row.status === 'ORDERED')
     next = { ...row, status: 'SAMPLE_COLLECTED' };
   else if (action === 'result' && row.status === 'SAMPLE_COLLECTED') {
+    if (raw === null) {
+      if (!attachment) throw new Error('A PDF report is required.');
+      validateAttachment(attachment, 'report');
+      next = { ...row, attachment, status: 'RESULT_ENTERED' };
+      return {
+        ...data,
+        clinical: { ...c, labOrders: c.labOrders.map((r) => (r.id === id ? next : r)) },
+      };
+    }
     const values = z.array(resultSchema).parse(raw);
     if (values.length !== row.tests.length) throw new Error('Enter all test results.');
     next = {
@@ -302,7 +325,7 @@ export function advanceLab(
       status: 'RESULT_ENTERED',
     };
   } else if (action === 'approve' && row.status === 'RESULT_ENTERED')
-    next = { ...row, status: 'APPROVED', approvedBy: user.id };
+    next = { ...row, status: 'APPROVED', approvedBy: user.id, approvedAt: at };
   else throw new Error('Invalid laboratory transition.');
   return {
     ...data,

@@ -5,6 +5,7 @@ import type { User } from '@medcore/types';
 import { useHmsStore } from '@/store/hms-store';
 import {
   allocateBed,
+  assignDoctorDepartments,
   departmentOccupancy,
   editStaffProfile,
   changeSubscriptionPlan,
@@ -152,6 +153,7 @@ export function AdminExtensions({ user, section }: { user: User; section: Worksp
           </Button>
         </div>
       </form>
+      {edit && <DoctorAssignments user={user} />}
       {message && (
         <p role="status" className="mt-3 text-sm text-emerald-800">
           {message}
@@ -159,6 +161,99 @@ export function AdminExtensions({ user, section }: { user: User; section: Worksp
       )}
       {error && (
         <p role="alert" className="mt-3 text-sm text-red-800">
+          {error}
+        </p>
+      )}
+    </section>
+  );
+}
+function DoctorAssignments({ user }: { user: User }) {
+  const { data, update } = useHmsStore();
+  const [doctorId, setDoctorId] = useState('');
+  const [selected, setSelected] = useState<string[]>([]);
+  const [message, setMessage] = useState('');
+  const [error, setError] = useState('');
+  const doctors = data.doctors.filter((d) => d.hospitalId === user.hospitalId);
+  const doctor = doctors.find((d) => d.id === doctorId);
+  const departments = data.departments.filter((d) => d.hospitalId === user.hospitalId);
+  return (
+    <section className="mt-6 border-t pt-5">
+      <h3 className="font-semibold">Multiple department assignments</h3>
+      <p className="mt-1 text-sm text-slate-600">
+        The primary department is retained. Additional departments share the doctor&apos;s
+        availability and conflict checks.
+      </p>
+      <form
+        className="mt-3 space-y-3"
+        onSubmit={(e) => {
+          e.preventDefault();
+          setMessage('');
+          setError('');
+          try {
+            update((d) =>
+              assignDoctorDepartments(d, user, doctorId, selected, new Date().toISOString()),
+            );
+            setMessage('Doctor departments saved.');
+          } catch (e) {
+            setError(e instanceof Error ? e.message : 'Unable to save.');
+          }
+        }}
+      >
+        <label className="block text-sm">
+          Doctor to assign
+          <select
+            aria-label="Doctor to assign"
+            className={select}
+            value={doctorId}
+            required
+            onChange={(e) => {
+              const id = e.target.value;
+              setDoctorId(id);
+              setSelected(doctors.find((d) => d.id === id)?.additionalDepartmentIds ?? []);
+              setMessage('');
+              setError('');
+            }}
+          >
+            <option value="">Choose doctor</option>
+            {doctors.map((d) => (
+              <option key={d.id} value={d.id}>
+                {d.name}
+              </option>
+            ))}
+          </select>
+        </label>
+        {doctor && (
+          <fieldset className="space-y-2">
+            <legend className="text-sm font-medium">Assigned departments</legend>
+            {departments.map((d) => (
+              <label key={d.id} className="flex items-center gap-2 text-sm">
+                <input
+                  type="checkbox"
+                  checked={d.id === doctor.departmentId || selected.includes(d.id)}
+                  disabled={d.id === doctor.departmentId}
+                  onChange={(e) =>
+                    setSelected((old) =>
+                      e.target.checked ? [...old, d.id] : old.filter((id) => id !== d.id),
+                    )
+                  }
+                />
+                {d.name}
+                {d.id === doctor.departmentId ? ' (primary)' : ''}
+              </label>
+            ))}
+          </fieldset>
+        )}
+        <Button disabled={!doctor} type="submit">
+          Save doctor departments
+        </Button>
+      </form>
+      {message && (
+        <p role="status" className="mt-2 text-sm text-emerald-800">
+          {message}
+        </p>
+      )}
+      {error && (
+        <p role="alert" className="mt-2 text-sm text-red-800">
           {error}
         </p>
       )}
@@ -193,6 +288,7 @@ export function DepartmentOccupancy({ user }: { user: User }) {
 export function FollowUpPanel({ user }: { user: User }) {
   const data = useHmsStore((s) => s.data);
   const today = localDay();
+  const [month, setMonth] = useState(today.slice(0, 7));
   const visits = data.appointments
     .filter(
       (a) =>
@@ -206,6 +302,55 @@ export function FollowUpPanel({ user }: { user: User }) {
   return (
     <section className={panel}>
       <h3 className="font-semibold">Upcoming follow-ups</h3>
+      <label className="mt-3 block text-sm">
+        Follow-up calendar month
+        <Input
+          type="month"
+          className="mt-1"
+          value={month}
+          onChange={(e) => setMonth(e.target.value || today.slice(0, 7))}
+        />
+      </label>
+      <div
+        className="mt-3 grid grid-cols-7 gap-1 text-center text-xs"
+        aria-label="Monthly follow-up calendar"
+      >
+        {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((day) => (
+          <span key={day} className="py-1 font-medium">
+            {day}
+          </span>
+        ))}
+        {Array.from({ length: new Date(month + '-01T00:00:00Z').getUTCDay() }, (_, i) => (
+          <span key={'blank' + i} />
+        ))}
+        {Array.from(
+          {
+            length: new Date(
+              Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0),
+            ).getUTCDate(),
+          },
+          (_, i) => {
+            const date = month + '-' + String(i + 1).padStart(2, '0');
+            const count = visits.filter((v) => v.date === date).length;
+            return (
+              <span
+                key={date}
+                aria-label={date + ': ' + count + ' follow-ups'}
+                className={
+                  'rounded-md p-1 ' +
+                  (count ? 'bg-rose-100 font-semibold text-rose-900' : 'bg-slate-50 text-slate-700')
+                }
+              >
+                {i + 1}
+                {count > 0 && <small className="block">{count}</small>}
+              </span>
+            );
+          },
+        )}
+      </div>
+      <p className="mt-3 text-xs text-slate-600">
+        Highlighted days show upcoming follow-up visits. All upcoming visits are listed below.
+      </p>
       {visits.length ? (
         <ul className="mt-3 divide-y">
           {visits.map((a) => (

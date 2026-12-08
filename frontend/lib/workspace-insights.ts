@@ -7,6 +7,33 @@ import { localDay } from '@/lib/appointment-demo';
 import type { WorkspaceSection } from '@/lib/permissions';
 import type { Notification } from '@/store/notification-store';
 
+// Count distinct patients with completed visits, not registrations with unknown dates.
+export function patientVisitGrowth(data: AdminData, user: User, today: string) {
+  if (
+    !['SUPER_ADMIN', 'HOSPITAL_ADMIN'].includes(user.role) ||
+    (!user.hospitalId && user.role !== 'SUPER_ADMIN')
+  )
+    return null;
+  const count = (from: string, to: string) =>
+    new Set(
+      data.appointments
+        .filter(
+          (a) =>
+            (user.role === 'SUPER_ADMIN' || a.hospitalId === user.hospitalId) &&
+            a.status === 'COMPLETED' &&
+            a.date >= from &&
+            a.date <= to,
+        )
+        .map((a) => a.patientId),
+    ).size;
+  const current = count(shiftDay(today, -29), today);
+  const previous = count(shiftDay(today, -59), shiftDay(today, -30));
+  return {
+    current,
+    previous,
+    percent: previous === 0 ? null : ((current - previous) / previous) * 100,
+  };
+}
 export function workspaceInsights(data: AdminData, user: User, today: string) {
   const platform = user.role === 'SUPER_ADMIN';
   const inScope = (r: { hospitalId: string }) => platform || r.hospitalId === user.hospitalId;
@@ -61,8 +88,12 @@ export function workspaceInsights(data: AdminData, user: User, today: string) {
     id: d.id,
     name: d.name,
     hospitalId: d.hospitalId,
-    count: activeToday.filter((a) =>
-      doctors.some((doc) => doc.id === a.doctorId && doc.departmentId === d.id),
+    count: activeToday.filter(
+      (a) =>
+        a.hospitalId === d.hospitalId &&
+        (a.departmentId ??
+          doctors.find((doc) => doc.id === a.doctorId && doc.hospitalId === a.hospitalId)
+            ?.departmentId) === d.id,
     ).length,
   }));
   const wards = [...new Set(beds.map((b) => b.hospitalId + '|' + b.ward))].map((key) => {
@@ -261,21 +292,21 @@ export function workflowNotifications(data: AdminData, user: User, now: Date): N
         a.id + '-confirmed',
         'Appointment confirmed',
         `${a.date} at ${a.startTime}`,
-        start.toISOString(),
+        a.statusUpdatedAt ?? a.createdAt ?? start.toISOString(),
       );
       if (delta <= 86400000)
         add(
           a.id + '-24h',
           'Appointment reminder',
           'Your scheduled appointment is within 24 hours.',
-          start.toISOString(),
+          new Date(start.getTime() - 86400000).toISOString(),
         );
       if (delta <= 3600000)
         add(
           a.id + '-1h',
           'Appointment reminder',
           'Your scheduled appointment is within one hour.',
-          start.toISOString(),
+          new Date(start.getTime() - 3600000).toISOString(),
         );
     }
     if (
@@ -287,14 +318,25 @@ export function workflowNotifications(data: AdminData, user: User, now: Date): N
         a.id + '-emergency',
         'Emergency appointment',
         'Review the emergency appointment queue.',
-        start.toISOString(),
+        a.createdAt ?? start.toISOString(),
       );
   }
   if (['PATIENT', 'DOCTOR'].includes(user.role)) {
     for (const r of clinicalVisible(user, c.labOrders).filter((r) => r.status === 'APPROVED'))
-      add(r.id + '-lab', 'Lab report approved', 'An approved fictional report is available.', r.at);
+      add(
+        r.id + '-lab',
+        'Lab report approved',
+        'An approved fictional report is available.',
+        r.approvedAt ?? r.at,
+      );
     for (const r of clinicalVisible(user, c.prescriptions).filter((r) => r.status === 'DISPENSED'))
-      add(r.id + '-rx', 'Prescription ready', 'A fictional prescription has been dispensed.', r.at);
+      add(
+        r.id + '-rx',
+        'Prescription ready',
+        'A fictional prescription has been dispensed.',
+        o.dispensing.find((d) => d.prescriptionId === r.id && d.hospitalId === r.hospitalId)?.at ??
+          r.at,
+      );
   }
   if (['PATIENT', 'ACCOUNTANT', 'RECEPTIONIST'].includes(user.role))
     for (const i of o.invoices.filter(
@@ -303,7 +345,12 @@ export function workflowNotifications(data: AdminData, user: User, now: Date): N
         (user.role !== 'PATIENT' || (i.patientId === user.id && i.shared)),
     )) {
       if (i.status !== 'DRAFT')
-        add(i.id + '-invoice', 'Invoice generated', 'A finalized demo invoice is available.', i.at);
+        add(
+          i.id + '-invoice',
+          'Invoice generated',
+          'A finalized demo invoice is available.',
+          (user.role === 'PATIENT' ? i.sharedAt : i.finalizedAt) ?? i.at,
+        );
       if (i.payment)
         add(
           i.id + '-payment',

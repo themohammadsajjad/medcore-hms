@@ -13,6 +13,7 @@ import {
   type AdminSection,
 } from '@/lib/admin-demo';
 import { useHmsStore } from '@/store/hms-store';
+import { doctorDepartmentIds } from '@/lib/demo-hms';
 import type { WorkspaceSection } from '@/lib/permissions';
 
 const sections: readonly string[] = [
@@ -76,7 +77,14 @@ export function AdminWorkspace({ user, section }: { user: User; section: AdminSe
       columns = ['Department', 'Doctors'];
       rows = tenantDepartments.map((r) => ({
         id: r.id,
-        cells: [r.name, String(data.doctors.filter((d) => d.departmentId === r.id).length)],
+        cells: [
+          r.name,
+          String(
+            data.doctors.filter(
+              (d) => d.hospitalId === r.hospitalId && doctorDepartmentIds(d).includes(r.id),
+            ).length,
+          ),
+        ],
       }));
       fields = [{ name: 'name', label: 'Department name' }];
       break;

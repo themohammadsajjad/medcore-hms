@@ -20,14 +20,17 @@ import {
   addPrescription,
   addLabOrder,
   advanceLab,
+  canApproveLab,
   visibleReports,
   abnormal,
   MEDICINES,
+  FAMILY_HISTORY_FLAGS,
   type PrescriptionItem,
   type Attachment,
   type LabOrder,
 } from '@/lib/clinical-demo';
 import { storeFile, downloadAttachment, printClinical } from '@/lib/clinical-files';
+import { SignaturePrint } from './signature-print';
 
 export function isClinicalWorkspace(section: WorkspaceSection) {
   return ['records', 'vitals', 'medication', 'prescriptions', 'laboratory', 'reports'].includes(
@@ -263,9 +266,10 @@ export function ClinicalWorkspace({ user, section }: { user: User; section: Work
       patientName(row.patientId),
       `Order: ${row.id}`,
       `Approved: ${row.approvedBy ?? '—'}`,
-      ...row.tests.map(
-        (t) =>
-          `${t.name}: ${t.value} ${t.unit} (reference ${t.lower}–${t.upper})${abnormal(t) ? ' — outside reference range' : ''}`,
+      ...row.tests.map((t) =>
+        t.value === null
+          ? `${t.name}: See attached PDF report.`
+          : `${t.name}: ${t.value} ${t.unit} (reference ${t.lower}–${t.upper})${abnormal(t) ? ' — outside reference range' : ''}`,
       ),
       'Fictional report. Not for clinical use.',
     ]);
@@ -348,7 +352,38 @@ export function ClinicalWorkspace({ user, section }: { user: User; section: Work
                 <Button disabled={busy}>Save results</Button>
               </form>
             )}
-            {tech && row.status === 'RESULT_ENTERED' && (
+            {tech && row.status === 'SAMPLE_COLLECTED' && (
+              <form
+                className="mt-4 space-y-3 rounded-lg border p-3"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  const file = new FormData(e.currentTarget).get('pdfOnly');
+                  void runAsync(async () => {
+                    if (!(file instanceof File) || !file.size)
+                      throw new Error('Choose a PDF report.');
+                    const attachment = await storeFile(file, 'report');
+                    update((d) => advanceLab(d, user, row.id, 'result', null, attachment));
+                  }, 'Results saved for approval.');
+                }}
+              >
+                <p className="text-sm font-medium">Or submit a PDF-only report</p>
+                <label className="block text-sm">
+                  PDF-only report
+                  <Input
+                    className="mt-1"
+                    type="file"
+                    name="pdfOnly"
+                    accept="application/pdf"
+                    required
+                  />
+                </label>
+                <Button disabled={busy}>Submit PDF-only report</Button>
+              </form>
+            )}
+            {tech && !canApproveLab(user) && row.status === 'RESULT_ENTERED' && (
+              <p className="mt-3 text-sm text-slate-600">Awaiting senior laboratory approval.</p>
+            )}
+            {canApproveLab(user) && row.status === 'RESULT_ENTERED' && (
               <Button
                 className="mt-3"
                 onClick={() =>
@@ -405,14 +440,17 @@ export function ClinicalWorkspace({ user, section }: { user: User; section: Work
             onSubmit={(e) => {
               const form = new FormData(e.currentTarget);
               e.preventDefault();
-              const raw = Object.fromEntries(form.entries());
+              const raw = {
+                ...Object.fromEntries(form.entries()),
+                familyHistoryFlags: form.getAll('familyHistoryFlags'),
+              };
               void runAsync(async () => {
                 const attachments: Attachment[] = [];
                 for (const file of form.getAll('attachments'))
                   if (file instanceof File && file.size)
                     attachments.push(await storeFile(file, 'document'));
                 update((d) =>
-                  addEncounter(d, user, String(raw.visit), raw, attachments, id(), now()),
+                  addEncounter(d, user, String(form.get('visit')), raw, attachments, id(), now()),
                 );
               }, 'Encounter appended.');
             }}
@@ -436,6 +474,21 @@ export function ClinicalWorkspace({ user, section }: { user: User; section: Work
             ).map(([name, label]) => (
               <Note key={name} name={name} label={label} />
             ))}
+            <fieldset className="rounded-lg border p-3 sm:col-span-2">
+              <legend className="px-1 text-sm font-medium">Family history flags</legend>
+              <p className="mb-2 text-xs text-slate-500">
+                Select reported family conditions, if any. Unselected does not mean clinically ruled
+                out.
+              </p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {FAMILY_HISTORY_FLAGS.map((flag) => (
+                  <label key={flag} className="flex items-center gap-2 text-sm">
+                    <input type="checkbox" name="familyHistoryFlags" value={flag} />
+                    {flag}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             <Field name="vaccine" label="Vaccine name" />
             <Field name="vaccineBatch" label="Vaccine batch" />
             <Field name="vaccineDate" label="Vaccination date" type="date" />
@@ -520,6 +573,8 @@ export function ClinicalWorkspace({ user, section }: { user: User; section: Work
                         'Vaccination date': r.vaccineDate,
                         'Next due': r.nextDue,
                         'Family history': r.familyHistory,
+                        'Reported family history flags':
+                          r.familyHistoryFlags?.join(', ') || 'None recorded',
                       }).map(([k, v]) => (
                         <div key={k}>
                           <dt className="font-medium">{k}</dt>
@@ -720,13 +775,14 @@ export function ClinicalWorkspace({ user, section }: { user: User; section: Work
                     {v.instructions}
                   </p>
                 ))}
-                <div className="mt-3 flex flex-wrap gap-2">
-                  <Button
-                    variant="outline"
-                    onClick={() =>
-                      run(
-                        () =>
-                          printClinical(`${hospitalName} — Demo prescription`, [
+                <SignaturePrint
+                  signature={r.signature}
+                  onPrint={(signatureUrl) =>
+                    run(
+                      () =>
+                        printClinical(
+                          `${hospitalName} — Demo prescription`,
+                          [
                             patientName(r.patientId),
                             `Encounter: ${r.encounterId}`,
                             `Doctor: ${data.doctors.find((d) => d.id === r.doctorId)?.name ?? r.doctorId}`,
@@ -735,13 +791,14 @@ export function ClinicalWorkspace({ user, section }: { user: User; section: Work
                                 `${v.medicine} (${v.form}) · ${v.dosage} · ${v.frequency} · ${v.duration} · ${v.instructions}`,
                             ),
                             'Fictional prescription. Not a signed clinical document.',
-                          ]),
-                        'Print / PDF dialog opened.',
-                      )
-                    }
-                  >
-                    Print / save prescription PDF
-                  </Button>
+                          ],
+                          signatureUrl,
+                        ),
+                      'Print / PDF dialog opened.',
+                    )
+                  }
+                />
+                <div className="mt-3 flex flex-wrap gap-2">
                   {r.signature && fileButton(r.signature)}
                 </div>
               </article>

@@ -58,12 +58,23 @@ export async function apiRequest<T>(
     headers.set('X-CSRF-Token', csrfToken);
   }
 
-  const response = await fetch(`${baseUrl.replace(/\/$/, '')}${path}`, {
-    ...requestOptions,
-    headers,
-    credentials: 'include',
-    cache: 'no-store',
-  });
+  let response: Response;
+  try {
+    response = await fetch(`${baseUrl.replace(/\/$/, '')}${path}`, {
+      ...requestOptions,
+      headers,
+      credentials: 'include',
+      cache: 'no-store',
+    });
+  } catch (error) {
+    if (requestOptions.signal?.aborted || (error instanceof Error && error.name === 'AbortError'))
+      throw error;
+    throw new ApiError(
+      'NETWORK_ERROR',
+      0,
+      'Unable to connect. Check your connection and try again.',
+    );
+  }
 
   const payload: unknown = await response.json().catch(() => null);
   const apiError = errorSchema.safeParse(payload);

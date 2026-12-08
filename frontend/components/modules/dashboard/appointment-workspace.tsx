@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useHmsStore } from '@/store/hms-store';
 import { useNotificationStore } from '@/store/notification-store';
-import { visibleAppointments } from '@/lib/demo-hms';
+import { visibleAppointments, doctorDepartmentIds } from '@/lib/demo-hms';
 import {
   APPOINTMENT_STATUSES,
   WEEKDAYS,
@@ -120,7 +120,9 @@ export function AppointmentWorkspace({
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
   const doctors = data.doctors.filter(
-    (d) => d.hospitalId === user.hospitalId && (!department || d.departmentId === department),
+    (d) =>
+      d.hospitalId === user.hospitalId &&
+      (!department || doctorDepartmentIds(d).includes(department)),
   );
   const patients = data.patients.filter((p) => p.hospitalId === user.hospitalId);
   const slots = availableSlots(
@@ -164,7 +166,15 @@ export function AppointmentWorkspace({
         bookAppointment(
           d,
           user,
-          { doctorId, patientId, date, startTime, type, followUp },
+          {
+            doctorId,
+            patientId,
+            date,
+            startTime,
+            type,
+            followUp,
+            departmentId: department || undefined,
+          },
           crypto.randomUUID(),
           today,
           new Date(),

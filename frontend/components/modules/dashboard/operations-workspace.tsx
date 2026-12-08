@@ -17,6 +17,7 @@ import {
   invoiceTotal,
   money,
   createInvoice,
+  refreshDraftInvoice,
   finalizeInvoice,
   shareInvoice,
   demoPayment,
@@ -26,6 +27,7 @@ import {
   type Invoice,
 } from '@/lib/operations-demo';
 import { printClinical } from '@/lib/clinical-files';
+import { VisitServiceCharges } from './visit-service-charges';
 
 export function isOperationsWorkspace(user: User, section: WorkspaceSection) {
   return (
@@ -189,6 +191,19 @@ export function OperationsWorkspace({ user, section }: { user: User; section: Wo
           Total: {money(invoiceTotal(i))}
         </div>
         <div className="mt-3 flex flex-wrap gap-2">
+          {i.status === 'DRAFT' && user.role !== 'PATIENT' && (
+            <Button
+              variant="outline"
+              onClick={() =>
+                run(
+                  () => update((d) => refreshDraftInvoice(d, user, i.id, today)),
+                  'Draft invoice refreshed.',
+                )
+              }
+            >
+              Refresh draft
+            </Button>
+          )}
           {i.status === 'DRAFT' && user.role !== 'PATIENT' && (
             <Button
               onClick={() =>
@@ -457,12 +472,13 @@ export function OperationsWorkspace({ user, section }: { user: User; section: Wo
           {!rx.length && <p className={panel}>No prescriptions to dispense.</p>}
         </section>
       )}
+      {section === 'billing' && <VisitServiceCharges user={user} />}
       {section === 'billing' && (
         <section className={panel}>
           <h2 className="text-lg font-semibold">Create visit invoice</h2>
           <p className="mt-1 text-sm text-slate-500">
-            Consultation and dispensed medicine charges are linked automatically. Add verified demo
-            lab and room charges.
+            Consultation, dispensed medicines and recorded visit services are linked automatically.
+            Manual charges remain available for services not already recorded.
           </p>
           <form
             className="mt-4 space-y-3"

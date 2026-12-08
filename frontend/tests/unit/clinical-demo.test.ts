@@ -20,7 +20,7 @@ const user = (role: User['role'], id: string, hospitalId = 'demo-hospital-01'): 
   email: 'demo@medcore.example',
 });
 const doc = user('DOCTOR', 'demo-doctor');
-const lab = user('LAB_TECHNICIAN', 'lab');
+const lab = { ...user('LAB_TECHNICIAN', 'lab'), labApproval: true };
 const patient = user('PATIENT', 'demo-patient');
 const at = '2026-12-07T09:00:00Z';
 const raw = {
@@ -123,4 +123,64 @@ test('attachment extension, MIME and size validation', () => {
       'report',
     ),
   ).toThrow();
+});
+
+test('reported family history flags are stored separately from notes', () => {
+  const d = addEncounter(
+    seed(),
+    doc,
+    visit,
+    {
+      ...raw,
+      familyHistory: 'Fictional note',
+      familyHistoryFlags: ['Diabetes', 'Cardiac disease'],
+    },
+    [],
+    'flags',
+    at,
+  );
+  expect(clinical(d).encounters[0]).toMatchObject({
+    familyHistory: 'Fictional note',
+    familyHistoryFlags: ['Diabetes', 'Cardiac disease'],
+  });
+});
+test('invalid family history flag is rejected', () => {
+  expect(() =>
+    addEncounter(
+      seed(),
+      doc,
+      visit,
+      { ...raw, familyHistoryFlags: ['Unknown condition'] },
+      [],
+      'flags',
+      at,
+    ),
+  ).toThrow();
+});
+test('PDF-only lab report remains hidden until approved', () => {
+  const file = { id: 'pdf', name: 'demo.pdf', type: 'application/pdf', size: 100 };
+  let d = addLabOrder(encounter(), doc, 'enc1', 'LAB', ['Demo test'], 'pdf-only', at);
+  d = advanceLab(d, lab, 'pdf-only', 'collect', null);
+  d = advanceLab(d, lab, 'pdf-only', 'result', null, file);
+  expect(clinical(d).labOrders[0]).toMatchObject({
+    attachment: file,
+    status: 'RESULT_ENTERED',
+    tests: [{ value: null }],
+  });
+  expect(visibleReports(patient, d)).toHaveLength(0);
+  d = advanceLab(d, lab, 'pdf-only', 'approve', null);
+  expect(visibleReports(patient, d)[0].attachment).toEqual(file);
+});
+test('PDF-only submission requires a valid PDF attachment', () => {
+  let d = addLabOrder(encounter(), doc, 'enc1', 'LAB', ['Demo test'], 'pdf-only', at);
+  d = advanceLab(d, lab, 'pdf-only', 'collect', null);
+  expect(() => advanceLab(d, lab, 'pdf-only', 'result', null)).toThrow('A PDF report is required.');
+  expect(() =>
+    advanceLab(d, lab, 'pdf-only', 'result', null, {
+      id: 'bad',
+      name: 'bad.png',
+      type: 'image/png',
+      size: 100,
+    }),
+  ).toThrow('Invalid file type');
 });

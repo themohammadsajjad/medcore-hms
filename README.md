@@ -4,6 +4,10 @@ Role-based hospital management frontend built with Next.js 15 and React 19. The 
 
 **Scope:** frontend internship deliverable. The current demo is not connected to a hospital backend, a real payment gateway, or a clinical database. Do not enter real patient information.
 
+## Hosted demo
+
+https://medcore-hms-livid.vercel.app — last verified production baseline: main commit `440904b`. PR #9 contains later frontend refinements; confirm its merge, CI and deployment before describing them as live.
+
 ## Quick start
 
 Prerequisites: Node.js 20.x, pnpm 9.15.9 and Git 2.40+.
@@ -38,6 +42,8 @@ All nine accounts use the **public fictional demo password** `MedCoreDemo@2026`.
 | Accountant | accountant@medcore.example | `/accounts` |
 | Patient | patient@medcore.example | `/patient` |
 
+Two extra fictional accounts support permission checks: `junior.lab@medcore.example` (restricted lab approval) and `hillview.receptionist@medcore.example` (second hospital), using the same demo password. The Lab Technician shortcut is the senior demo account.
+
 The fictional seed includes two hospitals, eight doctors, thirty patients and two weeks of appointment history. Sign out and switch accounts in the **same browser tab** to demonstrate linked workflows. Session storage is not a shared database; attachments use IndexedDB. Use a fresh browser context to reset the demo (clear site data only if you intend to discard local fictional records).
 
 ## Demonstrated workflows
@@ -68,7 +74,7 @@ Browser / Next.js App Router
              NestJS API / Socket.IO server
 ```
 
-Next.js App Router, React 19, strict TypeScript, Tailwind CSS, Shadcn UI, Framer Motion, React Hook Form, Zod, TanStack Query, Zustand, Recharts and DOMPurify are used. Socket.IO client and Sentry dependencies are installed; production event delivery and live monitoring need configuration and integration. Shared API types live in `packages/types`.
+Next.js App Router, React 19, strict TypeScript, Tailwind CSS, Shadcn UI, Framer Motion, React Hook Form, Zod, TanStack Query, Zustand, Recharts and DOMPurify are used. A configurable Socket.IO notification adapter and Sentry privacy-safe configuration are present; authenticated event delivery, server event contracts and live monitoring need backend integration and configuration. Shared API types live in `packages/types`.
 
 | Directory | Responsibility |
 |---|---|
@@ -107,27 +113,27 @@ pnpm test:e2e
 pnpm --dir frontend test:coverage
 ```
 
-Run the commands from the repository root. The Playwright config starts its own demo server. Open the last coverage report at `frontend/coverage/index.html` and browser test report at `frontend/playwright-report/index.html`. Generated test reports remain local unless separately submitted.
+Run the commands from the repository root. The Playwright config starts its own demo server. Open the last coverage report at `frontend/coverage/lcov-report/index.html` and browser test report at `frontend/playwright-report/index.html`. Generated test reports remain local unless separately submitted.
 
 ### Verified local checkpoint — 8 December 2026
 
 | Check | Result |
 |---|---:|
-| Jest | 110 / 110 (17 suites) |
-| Vitest | 3 / 3 |
-| Playwright Chromium | 65 / 65 |
-| Total | 178 / 178 |
-| Statement coverage | 92.11% |
-| Branch coverage | 84.74% |
-| Function coverage | 90.55% |
-| Line coverage | 94.95% |
+| Jest | 130 / 130 (20 suites) |
+| Vitest | 7 / 7 |
+| Playwright Chromium | 73 / 73 |
+| Total | 210 / 210 |
+| Statement coverage | 90.09% |
+| Branch coverage | 82.22% |
+| Function coverage | 89.45% |
+| Line coverage | 92.54% |
 | Production build | 26 / 26 static pages generated |
-| Dashboard first-load JS | 396 kB (previously 499 kB) |
+| Dashboard first-load JS | 406 kB (previously 499 kB) |
 
 Coverage is measured over the configured Jest `lib`, `types` and `services` scope, not every React component. These are local results; latest GitHub CI and hosted deployment must be verified separately. Nine keyboard/landmark tests are not a full WCAG certification.
 
 ## Integration and submission status
 
-The frontend does not enforce real tenant isolation or payment verification on a server. Production JWT rotation, OTP/SMS, concurrent booking locks, authorization, signed PDFs, storage scanning, payment webhooks and background notifications require the backend. Multi-department doctor assignment, structured family history flags, distinct senior lab approval, signature overlay, full generated PDF exports and live API/realtime connections are still partial or outstanding. Review the audit rather than treating a passing suite as complete PRD compliance.
+The frontend does not enforce real tenant isolation or payment verification on a server. Production JWT rotation, OTP/SMS, concurrent booking locks, authorization, signed PDFs, storage scanning, payment webhooks and background notifications require the backend. Multi-department assignments, structured family history flags, senior lab approval, PDF-only lab results, signature preview and print overlay, linked service billing, draft refresh and follow-up calendar are implemented in the fictional demo. Direct generated PDF download, cryptographic signing and live API/realtime connections remain outstanding. Firefox/WebKit verification is not yet certified. Review the audit rather than treating a passing suite as complete PRD compliance.
 
-The deployment URL, final CI, technical report and recorded walkthrough are separate submission checkpoints. See [walkthrough guide](docs/DEMO-WALKTHROUGH.md).
+Final PR #9 CI and production redeployment, live acceptance checks, branch protection, technical report and recorded walkthrough are separate submission checkpoints. See [walkthrough guide](docs/DEMO-WALKTHROUGH.md).
