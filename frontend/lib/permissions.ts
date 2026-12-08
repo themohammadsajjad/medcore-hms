@@ -37,7 +37,7 @@ const roleSections: Record<Role, readonly WorkspaceSection[]> = {
   HOSPITAL_ADMIN: ['departments', 'staff', 'wards', 'analytics', 'billing'],
   DOCTOR: ['appointments', 'availability', 'patients', 'records', 'prescriptions', 'laboratory'],
   NURSE: ['vitals', 'medication', 'wards'],
-  RECEPTIONIST: ['patients', 'appointments', 'billing'],
+  RECEPTIONIST: ['patients', 'appointments', 'billing', 'laboratory'],
   LAB_TECHNICIAN: ['laboratory'],
   PHARMACIST: ['prescriptions', 'inventory', 'dispensing'],
   ACCOUNTANT: ['billing', 'insurance', 'reconciliation', 'analytics'],

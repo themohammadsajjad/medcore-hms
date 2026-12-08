@@ -1,0 +1,27 @@
+Method,Path,Access rule,Super Admin,Hospital Admin,Doctor,Nurse,Receptionist,Lab Technician,Pharmacist,Accountant,Patient
+POST,/auth/register,Public,Y,Y,Y,Y,Y,Y,Y,Y,Y
+POST,/auth/login,Public,Y,Y,Y,Y,Y,Y,Y,Y,Y
+POST,/auth/refresh,Valid refresh token,S,S,S,S,S,S,S,S,S
+POST,/auth/forgot-password,Account recovery,Y,Y,Y,Y,Y,Y,Y,Y,Y
+POST,/auth/reset-password,Valid recovery token,S,S,S,S,S,S,S,S,S
+POST,/auth/verify-email,Valid verification challenge,S,S,S,S,S,S,S,S,S
+POST,/auth/verify-phone,Valid verification challenge,S,S,S,S,S,S,S,S,S
+POST,/auth/logout,Authenticated own session,S,S,S,S,S,S,S,S,S
+GET,/auth/me,Authenticated self,S,S,S,S,S,S,S,S,S
+GET,/users/:id,Self or Admin,?,S,S,S,S,S,S,S,S
+GET,/hospitals,Super Admin,Y,-,-,-,-,-,-,-,-
+GET,/hospitals/:id/departments,Hospital staff,-,S,S,S,S,S,S,S,-
+GET,/doctors,Any authenticated,Y,S,S,S,S,S,S,S,S
+POST,/appointments,Patient or Receptionist,-,-,-,-,S,-,-,-,S
+PATCH,/appointments/:id/status,Doctor or Receptionist,-,-,S,-,S,-,-,-,-
+POST,/medical-records,Doctor,-,-,S,-,-,-,-,-,-
+GET,/medical-records/:patientId,Doctor Nurse or Patient own,-,-,S,S,-,-,-,-,S
+POST,/prescriptions,Doctor,-,-,S,-,-,-,-,-,-
+GET,/prescriptions/:id/pdf,Doctor or Patient own,-,-,S,-,-,-,-,-,S
+POST,/lab-orders,Doctor,-,-,S,-,-,-,-,-,-
+PATCH,/lab-orders/:id/result,Lab Technician,-,-,-,-,-,S,-,-,-
+GET,/medicines,Pharmacist or Doctor,-,-,S,-,-,-,S,-,-
+POST,/invoices,Receptionist or Accountant,-,-,-,-,S,-,-,S,-
+POST,/payments/webhook/stripe,Stripe signed webhook,-,-,-,-,-,-,-,-,-
+GET,/analytics/revenue,Admin or Accountant,?,S,-,-,-,-,-,S,-
+GET,/notifications/me,Authenticated self,S,S,S,S,S,S,S,S,S

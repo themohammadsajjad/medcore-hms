@@ -1,6 +1,16 @@
 'use client';
 
 import Link from 'next/link';
+import { AppointmentWorkspace } from './appointment-workspace';
+import { ClinicalWorkspace, isClinicalWorkspace } from './clinical-workspace';
+import { OperationsWorkspace, isOperationsWorkspace } from './operations-workspace';
+import {
+  OperationalOverview,
+  GlobalWorkspaceSearch,
+  useWorkspaceNotifications,
+} from './workspace-insights';
+import { AdminWorkspace, isAdminWorkspace } from './admin-workspace';
+import { AdminExtensions, ReceptionLabQueue } from './workspace-extensions';
 import { useEffect } from 'react';
 import {
   Activity,
@@ -37,7 +47,6 @@ import { Button } from '@/components/ui/button';
 import { ROLES, ROLE_HOME } from '@/constants/roles';
 import { SECTION_LABELS, sectionsForRole, type WorkspaceSection } from '@/lib/permissions';
 import { useSidebarStore } from '@/store/sidebar-store';
-import { useNotificationStore } from '@/store/notification-store';
 import { workspaceDetails } from '@/components/modules/landing/workspace-details';
 
 const sectionIcons = {
@@ -81,10 +90,10 @@ export function DashboardShell({
   onLogout: () => void;
 }) {
   const { collapsed, mobileOpen, toggleSidebar, setMobileOpen } = useSidebarStore();
-  const { notifications, markAllAsRead, markAsRead } = useNotificationStore();
+  const { notifications, markAllAsRead, markAsRead } = useWorkspaceNotifications(user);
   const unread = notifications.filter((item) => !item.read).length;
   const sections = sectionsForRole(user.role);
-  const { tasks, benefit } = workspaceDetails[user.role];
+  const { benefit } = workspaceDetails[user.role];
   const initials = user.name
     .split(' ')
     .filter(Boolean)
@@ -244,6 +253,7 @@ export function DashboardShell({
           </header>
           <main
             id="dashboard-content"
+            tabIndex={-1}
             className="mx-auto max-w-[1440px] px-4 py-6 sm:px-7 lg:px-9 lg:py-9"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900">
@@ -293,21 +303,8 @@ export function DashboardShell({
                     </article>
                   ))}
                 </section>
-                <section aria-label="Planned capabilities" className="mt-8">
-                  <h2 className="text-lg font-semibold">Your workspace capabilities</h2>
-                  <div className="mt-4 grid gap-4 md:grid-cols-3">
-                    {tasks.map((task) => (
-                      <article
-                        key={task.title}
-                        className="rounded-2xl border border-slate-200 bg-white p-5"
-                      >
-                        <p className="text-xs font-medium text-editorial-red">Planned capability</p>
-                        <h3 className="mt-3 font-semibold">{task.title}</h3>
-                        <p className="mt-2 text-sm leading-6 text-slate-600">{task.detail}</p>
-                      </article>
-                    ))}
-                  </div>
-                </section>
+                <GlobalWorkspaceSearch key={user.id} user={user} />
+                <OperationalOverview user={user} />
                 <Link
                   href="/#workspaces"
                   className="mt-8 inline-flex items-center gap-2 text-sm font-medium text-editorial-red"
@@ -380,6 +377,21 @@ export function DashboardShell({
                       </ul>
                     )}
                   </section>
+                ) : section === 'analytics' ? (
+                  <OperationalOverview user={user} analytics />
+                ) : section === 'appointments' || section === 'availability' ? (
+                  <AppointmentWorkspace key={user.id + section} user={user} section={section} />
+                ) : isOperationsWorkspace(user, section) ? (
+                  <OperationsWorkspace key={user.id + section} user={user} section={section} />
+                ) : section === 'laboratory' && user.role === 'RECEPTIONIST' ? (
+                  <ReceptionLabQueue user={user} />
+                ) : isClinicalWorkspace(section) ? (
+                  <ClinicalWorkspace key={user.id + section} user={user} section={section} />
+                ) : isAdminWorkspace(user, section) ? (
+                  <>
+                    <AdminWorkspace key={user.id + section} user={user} section={section} />
+                    <AdminExtensions key={section} user={user} section={section} />
+                  </>
                 ) : (
                   <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-8">
                     <p className="text-xs font-semibold tracking-widest text-editorial-red uppercase">
