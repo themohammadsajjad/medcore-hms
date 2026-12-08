@@ -20,7 +20,7 @@ const user = (role: User['role'], id: string, hospitalId = 'demo-hospital-01'): 
   email: 'demo@medcore.example',
 });
 const doc = user('DOCTOR', 'demo-doctor');
-const lab = user('LAB_TECHNICIAN', 'lab');
+const lab = { ...user('LAB_TECHNICIAN', 'lab'), labApproval: true };
 const patient = user('PATIENT', 'demo-patient');
 const at = '2026-12-07T09:00:00Z';
 const raw = {

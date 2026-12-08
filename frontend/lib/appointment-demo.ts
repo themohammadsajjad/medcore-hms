@@ -2,7 +2,7 @@ import { z } from 'zod';
 import type { AppointmentStatus, User } from '@medcore/types';
 import type { AdminData } from '@/lib/admin-demo';
 import type { DemoAppointment } from '@/lib/demo-hms';
-import { visibleAppointments } from '@/lib/demo-hms';
+import { visibleAppointments, doctorDepartmentIds } from '@/lib/demo-hms';
 
 export interface Availability {
   hospitalId: string;
@@ -46,6 +46,7 @@ const availabilitySchema = z.object({
   durationMinutes: z.coerce.number().int().min(5).max(120),
 });
 const bookingSchema = z.object({
+  departmentId: z.string().min(1).optional(),
   doctorId: z.string().min(1),
   patientId: z.string().min(1),
   date: day,
@@ -168,6 +169,12 @@ export function bookAppointment(
   if (user.role === 'PATIENT' && v.patientId !== user.id) throw new Error('Access denied.');
   const doctor = data.doctors.find((d) => d.id === v.doctorId && d.hospitalId === user.hospitalId);
   if (!doctor) throw new Error('Invalid doctor.');
+  const departmentId = v.departmentId ?? doctor.departmentId;
+  if (
+    !doctorDepartmentIds(doctor).includes(departmentId) ||
+    !data.departments.some((d) => d.id === departmentId && d.hospitalId === user.hospitalId)
+  )
+    throw new Error('Doctor is not assigned to this department.');
   const existing = data.patients.find((p) => p.id === v.patientId);
   if (existing && existing.hospitalId !== user.hospitalId) throw new Error('Access denied.');
   if (!existing && (user.role !== 'PATIENT' || !user.email.endsWith('.example')))
@@ -191,6 +198,7 @@ export function bookAppointment(
   ];
   const appointment: DemoAppointment = {
     ...v,
+    departmentId,
     id,
     hospitalId: user.hospitalId,
     durationMinutes: availability.durationMinutes,

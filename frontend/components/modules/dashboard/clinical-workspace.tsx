@@ -20,6 +20,7 @@ import {
   addPrescription,
   addLabOrder,
   advanceLab,
+  canApproveLab,
   visibleReports,
   abnormal,
   MEDICINES,
@@ -379,7 +380,10 @@ export function ClinicalWorkspace({ user, section }: { user: User; section: Work
                 <Button disabled={busy}>Submit PDF-only report</Button>
               </form>
             )}
-            {tech && row.status === 'RESULT_ENTERED' && (
+            {tech && !canApproveLab(user) && row.status === 'RESULT_ENTERED' && (
+              <p className="mt-3 text-sm text-slate-600">Awaiting senior laboratory approval.</p>
+            )}
+            {canApproveLab(user) && row.status === 'RESULT_ENTERED' && (
               <Button
                 className="mt-3"
                 onClick={() =>

@@ -123,3 +123,39 @@ export function changeSubscriptionPlan(
     at,
   );
 }
+
+// Primary department stays intact; additional assignments remain scoped to the hospital.
+export function assignDoctorDepartments(
+  data: AdminData,
+  user: User,
+  doctorId: string,
+  raw: unknown,
+  at: string,
+): AdminData {
+  if (user.role !== 'HOSPITAL_ADMIN' || !user.hospitalId) throw new Error('Access denied.');
+  const doctor = data.doctors.find((d) => d.id === doctorId && d.hospitalId === user.hospitalId);
+  if (!doctor) throw new Error('Doctor not found.');
+  const ids = [...new Set(z.array(z.string().min(1)).max(100).parse(raw))];
+  if (
+    ids.some(
+      (id) => !data.departments.some((d) => d.id === id && d.hospitalId === doctor.hospitalId),
+    )
+  )
+    throw new Error('Invalid department.');
+  const additionalDepartmentIds = ids.filter((id) => id !== doctor.departmentId);
+  return audit(
+    {
+      ...data,
+      doctors: data.doctors.map((d) =>
+        d.id === doctorId && d.hospitalId === doctor.hospitalId
+          ? { ...d, additionalDepartmentIds }
+          : d,
+      ),
+    },
+    user,
+    doctor.hospitalId,
+    doctorId,
+    'Doctor department assignments updated',
+    at,
+  );
+}

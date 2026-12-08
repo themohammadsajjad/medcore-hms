@@ -12,6 +12,7 @@ export interface DemoDepartment {
   name: string;
 }
 export interface DemoDoctor {
+  additionalDepartmentIds?: string[];
   id: string;
   hospitalId: string;
   departmentId: string;
@@ -24,6 +25,7 @@ export interface DemoPatient {
   email: string;
 }
 export interface DemoAppointment {
+  departmentId?: string;
   followUp?: boolean;
   id: string;
   hospitalId: string;
@@ -34,6 +36,10 @@ export interface DemoAppointment {
   durationMinutes: number;
   status: AppointmentStatus;
   type: 'ROUTINE' | 'EMERGENCY';
+}
+
+export function doctorDepartmentIds(doctor: DemoDoctor): string[] {
+  return [...new Set([doctor.departmentId, ...(doctor.additionalDepartmentIds ?? [])])];
 }
 
 // All identities are fictional. Dates are relative to a supplied reference day.
@@ -68,6 +74,7 @@ export function createDemoHms(referenceDate: string) {
       id: `demo-appointment-${day + 1}-${index + 1}`,
       hospitalId: hospital.id,
       doctorId: doctors[index * 4 + (day % 4)].id,
+      departmentId: doctors[index * 4 + (day % 4)].departmentId,
       patientId: patients[index * 15 + day].id,
       date: date.toISOString().slice(0, 10),
       startTime: '10:00',

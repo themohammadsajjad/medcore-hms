@@ -283,6 +283,9 @@ const resultSchema = z
     upper: z.coerce.number().finite(),
   })
   .refine((v) => v.lower <= v.upper, 'Invalid reference range.');
+export function canApproveLab(user: User): boolean {
+  return user.role === 'LAB_TECHNICIAN' && user.labApproval === true && !!user.hospitalId;
+}
 export function advanceLab(
   data: AdminData,
   user: User,
@@ -293,6 +296,8 @@ export function advanceLab(
 ): AdminData {
   if (user.role !== 'LAB_TECHNICIAN' && !(user.role === 'RECEPTIONIST' && action === 'collect'))
     throw new Error('Access denied.');
+  if (action === 'approve' && !canApproveLab(user))
+    throw new Error('Senior laboratory approval required.');
   const c = clinical(data);
   const row = clinicalVisible(user, c.labOrders).find((r) => r.id === id);
   if (!row) throw new Error('Order not found.');

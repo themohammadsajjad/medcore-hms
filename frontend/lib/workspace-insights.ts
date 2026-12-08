@@ -61,8 +61,12 @@ export function workspaceInsights(data: AdminData, user: User, today: string) {
     id: d.id,
     name: d.name,
     hospitalId: d.hospitalId,
-    count: activeToday.filter((a) =>
-      doctors.some((doc) => doc.id === a.doctorId && doc.departmentId === d.id),
+    count: activeToday.filter(
+      (a) =>
+        a.hospitalId === d.hospitalId &&
+        (a.departmentId ??
+          doctors.find((doc) => doc.id === a.doctorId && doc.hospitalId === a.hospitalId)
+            ?.departmentId) === d.id,
     ).length,
   }));
   const wards = [...new Set(beds.map((b) => b.hospitalId + '|' + b.ward))].map((key) => {
