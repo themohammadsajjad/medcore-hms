@@ -271,7 +271,7 @@ require backend enforcement.
 - [x] Reference ranges (frontend/demo checkpoint; see audit)
 - [x] Abnormal value highlighting (frontend/demo checkpoint; see audit)
 - [x] Approved report visibility (frontend/demo checkpoint; see audit)
-- [ ] Report downloads
+- [x] Report downloads
 - [x] Lab approval notifications (frontend/demo checkpoint; see audit)
 
 ## 09. Pharmacy
@@ -329,7 +329,7 @@ require backend enforcement.
 - [x] Patient appointment booking and tracking (frontend/demo checkpoint; see audit)
 - [x] Patient medical records (frontend/demo checkpoint; see audit)
 - [x] Patient prescriptions (frontend/demo checkpoint; see audit)
-- [ ] Patient report downloads
+- [x] Patient report downloads
 - [x] Patient invoice and payment management (frontend/demo checkpoint; see audit)
 
 ## 12. Analytics and Global Search
@@ -387,7 +387,7 @@ require backend enforcement.
 - [x] Registration E2E journey (frontend/demo checkpoint; see audit)
 - [x] Appointment booking E2E journey (frontend/demo checkpoint; see audit)
 - [x] Invoice payment demo E2E journey (frontend/demo checkpoint; see audit)
-- [ ] Report download E2E journey
+- [x] Report download E2E journey
 - [ ] Cross-hospital UI access test
 - [ ] Patient ownership UI access test
 - [ ] Appointment conflict UI test
@@ -397,7 +397,7 @@ require backend enforcement.
 - [x] All nine roles tested (frontend/demo checkpoint; see audit)
 - [x] Unit coverage target of at least 80% (frontend/demo checkpoint; see audit)
 - [ ] CI lint, type-check, test and build
-- [ ] Final regression testing
+- [x] Final regression testing
 
 ## 15. Deployment and Submission
 
@@ -411,10 +411,10 @@ require backend enforcement.
 - [ ] Protected main branch
 - [ ] Initial Vercel deployment
 - [ ] Final Vercel deployment
-- [ ] README with setup instructions
-- [ ] Architecture diagram
-- [ ] API integration documentation
-- [ ] Backend dependency documentation
+- [x] README with setup instructions
+- [x] Architecture diagram
+- [x] API integration documentation
+- [x] Backend dependency documentation
 - [x] Jest HTML coverage report above 70% (frontend/demo checkpoint; see audit)
 - [ ] Technical project report (6-10 pages)
 - [ ] Video walkthrough (5-8 minutes)
@@ -472,3 +472,15 @@ These checkpoints refer to browser-local fictional data. Existing unchecked requ
 - [ ] Remaining partial and integration requirements in docs/FRONTEND-PRD-AUDIT.md.
 
 Checked demo rows do not certify production functionality, full UI coverage or backend compliance. Coverage is for the original Jest lib/types/services scope.
+
+## Step 37–38 verified checkpoint
+
+- [x] 178 local automated tests passed (110 Jest, 3 Vitest, 65 Playwright).
+- [x] Nine keyboard/landmark regression checks and actual uploaded PDF download byte comparison passed.
+- [x] Configured Jest coverage: 92.11% statements, 84.74% branches, 90.55% functions, 94.95% lines.
+- [x] README, editable architecture diagram and preliminary API permission matrix prepared.
+- [ ] Final hosted deployment, GitHub CI and branch protection verification.
+- [ ] Full manual accessibility review and remaining partial PRD requirements.
+- [ ] Technical report and actual recorded walkthrough.
+
+Documentation does not certify production integration or complete PRD compliance.
