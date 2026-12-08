@@ -1,0 +1,54 @@
+name: Frontend release checks
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, feat/hms-modules]
+permissions:
+  contents: read
+jobs:
+  coverage:
+    name: Jest coverage thresholds
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      NEXT_PUBLIC_APP_MODE: demo
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - run: corepack enable
+      - run: corepack prepare pnpm@9.15.9 --activate
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --dir frontend test:coverage
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: frontend-jest-coverage
+          path: frontend/coverage/lcov-report/
+          if-no-files-found: error
+          retention-days: 7
+  docker-smoke:
+    name: Frontend Docker smoke
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build demo container
+        run: docker compose build
+      - name: Start demo and verify HTTP routes
+        run: |
+          docker compose up -d
+          curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/ -o /tmp/medcore-home.html
+          curl --fail --silent --show-error http://127.0.0.1:3000/login -o /tmp/medcore-login.html
+      - name: Container logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Clean up
+        if: always()
+        run: docker compose down --volumes

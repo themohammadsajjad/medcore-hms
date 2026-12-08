@@ -484,3 +484,13 @@ Checked demo rows do not certify production functionality, full UI coverage or b
 - [ ] Technical report and actual recorded walkthrough.
 
 Documentation does not certify production integration or complete PRD compliance.
+
+### Step 39 — Release infrastructure (verification pending)
+
+- [ ] Build frontend Node 20 compatibility Docker image and smoke-test it
+- [ ] Verify frontend-only Docker Compose startup and health
+- [ ] Verify latest CI coverage and Docker jobs
+- [ ] Verify required main branch protection and merge reviewed PR
+- [ ] Confirm approved Vercel runtime or container route and verify live demo URL
+
+Node 20 is end-of-life; ordinary Vercel Node 20 deployments are disabled. No runtime upgrade or production-readiness claim is implied. The remaining frontend gaps and backend dependencies in the preceding audit still apply.
