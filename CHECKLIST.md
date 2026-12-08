@@ -447,3 +447,19 @@ production features based on frontend simulations.
 - AI-assisted diagnostics and ML predictions
 - Native mobile applications
 - HL7 / FHIR connectors
+
+## Step 35B — Verified local checkpoint (8 December 2026)
+
+- [x] Step 11–14: seeded data and administration checkpoint (80 regression tests).
+- [x] Step 15–18: availability and booking checkpoint (90 regression tests).
+- [x] Step 19–22: clinical records, prescriptions and lab checkpoint (99 regression tests).
+- [x] Step 23–26: inventory, dispensing and simulated billing checkpoint (109 regression tests).
+- [x] Step 27–30: operational dashboards, search and derived notifications (117 regression tests).
+- [x] Step 31–34: file validation, emergency slots, responsive regression and lazy-loaded charts (124 regression tests).
+- [x] Step 35B: 104 Jest, 3 Vitest and 54 Playwright tests passed locally (161 total).
+- [x] Jest configured scope (lib/types/services): 91.62% statements, 83.58% branches, 89.69% functions, 94.67% lines.
+- [x] Dashboard first-load JS reduced from 499 kB to 394 kB in local Next.js build.
+- [ ] Step 36: verify added department allocation, staff profile edits, plan changes, follow-up classification, reception sample collection and search category filters.
+- [ ] Complete UI accessibility and visual audit, signature preview, multi-department doctor assignments, separate senior-lab approval permissions, PDF export/preview, full endpoint integration, final documentation and deployment.
+
+These checkpoints refer to browser-local fictional data. Existing unchecked requirement rows are retained for a requirement-level audit; no backend authorization, live notification delivery, signed medical document, or verified payment is implied.

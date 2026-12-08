@@ -22,6 +22,7 @@ import {
   workflowNotifications,
 } from '@/lib/workspace-insights';
 import { Input } from '@/components/ui/input';
+import { DepartmentOccupancy, FollowUpPanel } from './workspace-extensions';
 import { Button } from '@/components/ui/button';
 import { sectionsForRole, SECTION_LABELS } from '@/lib/permissions';
 const panel = 'rounded-2xl border border-slate-200 bg-white p-5 min-w-0';
@@ -69,6 +70,7 @@ export function GlobalWorkspaceSearch({ user }: { user: User }) {
   const data = useHmsStore((s) => s.data);
   const [query, setQuery] = useState('');
   const [debounced, setDebounced] = useState('');
+  const [category, setCategory] = useState('all');
   const [page, setPage] = useState(1);
   useEffect(() => {
     const t = window.setTimeout(() => {
@@ -79,7 +81,15 @@ export function GlobalWorkspaceSearch({ user }: { user: User }) {
   }, [query]);
   if (!['DOCTOR', 'RECEPTIONIST', 'HOSPITAL_ADMIN', 'PATIENT', 'PHARMACIST'].includes(user.role))
     return null;
-  const results = workspaceSearch(data, user, debounced, localDay());
+  const results = workspaceSearch(data, user, debounced, localDay()).filter(
+    (r) =>
+      category === 'all' ||
+      (category === 'patients'
+        ? r.detail === 'Patient'
+        : category === 'doctors'
+          ? r.detail.startsWith('Doctor')
+          : r.detail === 'Fictional medicine'),
+  );
   const pages = Math.max(1, Math.ceil(results.length / 5));
   const current = Math.min(page, pages);
   return (
@@ -95,6 +105,23 @@ export function GlobalWorkspaceSearch({ user }: { user: User }) {
         placeholder="Search available patients, doctors or medicines"
         autoComplete="off"
       />
+      <label className="mt-3 block text-sm">
+        Search category
+        <select
+          aria-label="Search category"
+          className="mt-1 block w-full rounded-lg border bg-white p-2"
+          value={category}
+          onChange={(e) => {
+            setCategory(e.target.value);
+            setPage(1);
+          }}
+        >
+          <option value="all">All records</option>
+          <option value="patients">Patients</option>
+          <option value="doctors">Doctors</option>
+          <option value="medicines">Medicines</option>
+        </select>
+      </label>
       {query.trim() && (
         <div className="mt-3" aria-live="polite">
           {results.length === 0 ? (
@@ -198,12 +225,14 @@ export function OperationalOverview({
           <TrendChart data={v.trend} field="patients" label="Patients seen per day" />
         </div>
       )}
+      {admin && <DepartmentOccupancy user={user} />}
+      {doctor && <FollowUpPanel user={user} />}
       {admin && (
         <div className="grid gap-4 lg:grid-cols-2">
           <section className={panel}>
             <h3 className="font-semibold">Ward occupancy</h3>
             <p className="mt-1 text-xs text-slate-500">
-              Occupied beds by ward; department allocation is not recorded yet.
+              Occupied beds by ward. Department allocation is shown separately.
             </p>
             <div className="mt-3 grid grid-cols-2 gap-2">
               {v.wards.map((w) => (

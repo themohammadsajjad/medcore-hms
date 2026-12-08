@@ -15,6 +15,7 @@ export interface StaffRecord {
   role: 'DOCTOR' | 'NURSE' | 'RECEPTIONIST' | 'LAB_TECHNICIAN' | 'PHARMACIST' | 'ACCOUNTANT';
 }
 export interface BedRecord {
+  departmentId?: string;
   id: string;
   hospitalId: string;
   ward: string;

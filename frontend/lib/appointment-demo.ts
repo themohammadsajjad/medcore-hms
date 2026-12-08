@@ -51,6 +51,7 @@ const bookingSchema = z.object({
   date: day,
   startTime: time,
   type: z.enum(['ROUTINE', 'EMERGENCY']),
+  followUp: z.boolean().optional(),
 });
 export function localDay(now = new Date()) {
   return `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-${String(now.getDate()).padStart(2, '0')}`;

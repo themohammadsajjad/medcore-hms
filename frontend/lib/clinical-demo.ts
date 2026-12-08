@@ -284,7 +284,8 @@ export function advanceLab(
   raw: unknown,
   attachment?: Attachment,
 ): AdminData {
-  if (user.role !== 'LAB_TECHNICIAN') throw new Error('Access denied.');
+  if (user.role !== 'LAB_TECHNICIAN' && !(user.role === 'RECEPTIONIST' && action === 'collect'))
+    throw new Error('Access denied.');
   const c = clinical(data);
   const row = clinicalVisible(user, c.labOrders).find((r) => r.id === id);
   if (!row) throw new Error('Order not found.');

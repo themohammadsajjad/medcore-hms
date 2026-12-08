@@ -10,6 +10,7 @@ import {
   useWorkspaceNotifications,
 } from './workspace-insights';
 import { AdminWorkspace, isAdminWorkspace } from './admin-workspace';
+import { AdminExtensions, ReceptionLabQueue } from './workspace-extensions';
 import { useEffect } from 'react';
 import {
   Activity,
@@ -381,10 +382,15 @@ export function DashboardShell({
                   <AppointmentWorkspace key={user.id + section} user={user} section={section} />
                 ) : isOperationsWorkspace(user, section) ? (
                   <OperationsWorkspace key={user.id + section} user={user} section={section} />
+                ) : section === 'laboratory' && user.role === 'RECEPTIONIST' ? (
+                  <ReceptionLabQueue user={user} />
                 ) : isClinicalWorkspace(section) ? (
                   <ClinicalWorkspace key={user.id + section} user={user} section={section} />
                 ) : isAdminWorkspace(user, section) ? (
-                  <AdminWorkspace key={user.id + section} user={user} section={section} />
+                  <>
+                    <AdminWorkspace key={user.id + section} user={user} section={section} />
+                    <AdminExtensions key={section} user={user} section={section} />
+                  </>
                 ) : (
                   <section className="mt-6 rounded-2xl border border-slate-200 bg-white p-8">
                     <p className="text-xs font-semibold tracking-widest text-editorial-red uppercase">

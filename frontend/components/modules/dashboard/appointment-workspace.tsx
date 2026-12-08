@@ -113,6 +113,7 @@ export function AppointmentWorkspace({
   const [patientId, setPatientId] = useState(user.role === 'PATIENT' ? user.id : '');
   const [startTime, setStartTime] = useState('');
   const [type, setType] = useState<'ROUTINE' | 'EMERGENCY'>('ROUTINE');
+  const [followUp, setFollowUp] = useState(false);
   const [filter, setFilter] = useState('');
   const [search, setSearch] = useState('');
   const [page, setPage] = useState(1);
@@ -163,7 +164,7 @@ export function AppointmentWorkspace({
         bookAppointment(
           d,
           user,
-          { doctorId, patientId, date, startTime, type },
+          { doctorId, patientId, date, startTime, type, followUp },
           crypto.randomUUID(),
           today,
           new Date(),
@@ -172,6 +173,7 @@ export function AppointmentWorkspace({
       setMessage('Demo appointment booked. Awaiting confirmation.');
       notify('Appointment booked', `${date} at ${startTime} · ${type}`);
       setStartTime('');
+      setFollowUp(false);
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Unable to book.');
     }
@@ -318,6 +320,14 @@ export function AppointmentWorkspace({
                   </option>
                 ))}
               </select>
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={followUp}
+                onChange={(e) => setFollowUp(e.target.checked)}
+              />{' '}
+              Follow-up visit
             </label>
             <label className="text-sm">
               Booking type

@@ -24,6 +24,7 @@ export interface DemoPatient {
   email: string;
 }
 export interface DemoAppointment {
+  followUp?: boolean;
   id: string;
   hospitalId: string;
   doctorId: string;
