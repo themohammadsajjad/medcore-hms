@@ -303,6 +303,11 @@ export function LandingPage() {
   }, []);
   const [activeModule, setActiveModule] = useState(4);
   const [activeRole, setActiveRole] = useState<Role>('DOCTOR');
+  const [roleReady, setRoleReady] = useState(false);
+
+  useEffect(() => {
+    setRoleReady(true);
+  }, []);
   const reduced = useReducedMotion();
   const selected = modules[activeModule];
   const ModuleIcon = icons[activeModule];
@@ -521,6 +526,7 @@ export function LandingPage() {
               </label>
               <select
                 id="role-preview"
+                disabled={!roleReady}
                 value={activeRole}
                 onChange={(event) => setActiveRole(event.target.value as Role)}
                 className={`mt-3 h-12 w-full max-w-sm rounded-xl border border-editorial-line bg-white px-4 text-sm ${focus}`}
