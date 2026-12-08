@@ -15,6 +15,7 @@ export interface User {
   email: string;
   role: Role;
   hospitalId: string | null;
+  labApproval?: boolean;
 }
 
 export interface PaginationMeta {
