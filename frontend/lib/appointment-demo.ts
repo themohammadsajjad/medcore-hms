@@ -111,6 +111,8 @@ export function availableSlots(
   doctorId: string,
   patientId: string,
   date: string,
+  emergency = false,
+  now?: Date,
 ) {
   if (
     !user.hospitalId ||
@@ -126,7 +128,17 @@ export function availableSlots(
   )
     return [];
   const row = weeklyAvailability(data, doctorId)[new Date(date + 'T00:00:00Z').getUTCDay()];
-  if (!row?.enabled) return [];
+  if (!row || (!emergency && !row.enabled)) return [];
+  if (now && date < localDay(now)) return [];
+  const duration = row.durationMinutes;
+  const start = emergency ? 0 : minutes(row.startTime);
+  const end = emergency ? 1440 : minutes(row.endTime);
+  const earliest =
+    now && date === localDay(now)
+      ? now.getHours() * 60 +
+        now.getMinutes() +
+        (now.getSeconds() > 0 || now.getMilliseconds() > 0 ? 1 : 0)
+      : 0;
   const busy = data.appointments.filter(
     (a) =>
       a.hospitalId === user.hospitalId &&
@@ -135,12 +147,8 @@ export function availableSlots(
       (a.doctorId === doctorId || a.patientId === patientId),
   );
   const slots: string[] = [];
-  for (
-    let t = minutes(row.startTime);
-    t + row.durationMinutes <= minutes(row.endTime);
-    t += row.durationMinutes
-  ) {
-    if (!busy.some((a) => overlaps(a, t, row.durationMinutes))) slots.push(clock(t));
+  for (let t = start; t + duration <= end; t += duration) {
+    if (t >= earliest && !busy.some((a) => overlaps(a, t, duration))) slots.push(clock(t));
   }
   return slots;
 }
@@ -150,6 +158,7 @@ export function bookAppointment(
   raw: unknown,
   id: string,
   today: string,
+  now?: Date,
 ): AdminData {
   if (!user.hospitalId || !['PATIENT', 'RECEPTIONIST'].includes(user.role))
     throw new Error('Access denied.');
@@ -162,7 +171,17 @@ export function bookAppointment(
   if (existing && existing.hospitalId !== user.hospitalId) throw new Error('Access denied.');
   if (!existing && (user.role !== 'PATIENT' || !user.email.endsWith('.example')))
     throw new Error('Invalid patient.');
-  if (!availableSlots(data, user, v.doctorId, v.patientId, v.date).includes(v.startTime))
+  if (
+    !availableSlots(
+      data,
+      user,
+      v.doctorId,
+      v.patientId,
+      v.date,
+      v.type === 'EMERGENCY',
+      now,
+    ).includes(v.startTime)
+  )
     throw new Error(
       'SLOT_UNAVAILABLE: doctor or patient is already booked, or slot is outside availability.',
     );

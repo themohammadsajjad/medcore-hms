@@ -122,7 +122,15 @@ export function AppointmentWorkspace({
     (d) => d.hospitalId === user.hospitalId && (!department || d.departmentId === department),
   );
   const patients = data.patients.filter((p) => p.hospitalId === user.hospitalId);
-  const slots = availableSlots(data, user, doctorId, patientId, date);
+  const slots = availableSlots(
+    data,
+    user,
+    doctorId,
+    patientId,
+    date,
+    type === 'EMERGENCY',
+    new Date(),
+  );
   const doctorName = (id: string) =>
     data.doctors.find((d) => d.id === id)?.name ?? 'Unknown doctor';
   const patientName = (id: string) =>
@@ -158,6 +166,7 @@ export function AppointmentWorkspace({
           { doctorId, patientId, date, startTime, type },
           crypto.randomUUID(),
           today,
+          new Date(),
         ),
       );
       setMessage('Demo appointment booked. Awaiting confirmation.');
@@ -316,7 +325,10 @@ export function AppointmentWorkspace({
                 aria-label="Booking type"
                 className={selectClass}
                 value={type}
-                onChange={(e) => setType(e.target.value as typeof type)}
+                onChange={(e) => {
+                  setType(e.target.value as typeof type);
+                  setStartTime('');
+                }}
               >
                 <option>ROUTINE</option>
                 <option>EMERGENCY</option>
@@ -329,8 +341,9 @@ export function AppointmentWorkspace({
             </div>
           </form>
           <p className="mt-3 text-xs text-slate-500">
-            Emergency is a demo priority flag, not an emergency response service. Contact local
-            emergency services for real emergencies.
+            Emergency booking bypasses regular hours but still prevents overlapping visits. This is
+            not an emergency response service. Contact local emergency services for real
+            emergencies.
           </p>
         </section>
       )}

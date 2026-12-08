@@ -1,7 +1,15 @@
 'use client';
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
-import { BarChart, Bar, CartesianGrid, XAxis, YAxis, Tooltip, ResponsiveContainer } from 'recharts';
+import dynamic from 'next/dynamic';
+const TrendChart = dynamic(() => import('./trend-chart'), {
+  ssr: false,
+  loading: () => (
+    <div className="h-64 rounded-2xl border bg-white p-5" role="status">
+      Loading chart...
+    </div>
+  ),
+});
 import type { User } from '@medcore/types';
 import { ROLE_HOME } from '@/constants/roles';
 import { useHmsStore } from '@/store/hms-store';
@@ -133,48 +141,6 @@ export function GlobalWorkspaceSearch({ user }: { user: User }) {
           )}
         </div>
       )}
-    </section>
-  );
-}
-function TrendChart({
-  data,
-  field,
-  label,
-}: {
-  data: ReturnType<typeof workspaceInsights>['trend'];
-  field: 'appointments' | 'patients' | 'revenue';
-  label: string;
-}) {
-  const [mounted, setMounted] = useState(false);
-  useEffect(() => setMounted(true), []);
-  return (
-    <section className={panel}>
-      <h3 className="font-semibold">{label}</h3>
-      <div className="mt-4 h-48 min-w-0">
-        {mounted ? (
-          <ResponsiveContainer width="100%" height="100%">
-            <BarChart data={data} margin={{ top: 5, right: 8, left: 0, bottom: 0 }}>
-              <CartesianGrid strokeDasharray="3 3" vertical={false} />
-              <XAxis dataKey="day" tick={{ fontSize: 10 }} />
-              <YAxis width={42} allowDecimals={field === 'revenue'} />
-              <Tooltip />
-              <Bar dataKey={field} fill="#b91e2c" radius={[5, 5, 0, 0]} />
-            </BarChart>
-          </ResponsiveContainer>
-        ) : (
-          <div className="h-full animate-pulse rounded bg-slate-100" aria-label="Loading chart" />
-        )}
-      </div>
-      <details className="mt-2 text-xs text-slate-600">
-        <summary>View chart data</summary>
-        <ul>
-          {data.map((d) => (
-            <li key={d.date}>
-              {d.date}: {field === 'revenue' ? money(d.revenue * 100) : d[field]}
-            </li>
-          ))}
-        </ul>
-      </details>
     </section>
   );
 }

@@ -1,3 +1,5 @@
+import DOMPurify from 'dompurify';
+import { hasFileHeader } from '@/lib/file-content';
 import { validateAttachment, type Attachment } from '@/lib/clinical-demo';
 function database(): Promise<IDBDatabase> {
   return new Promise((resolve, reject) => {
@@ -12,12 +14,28 @@ export async function storeFile(
   kind: 'document' | 'report' | 'signature',
 ): Promise<Attachment> {
   validateAttachment(file, kind);
+  let stored: Blob = file;
+  if (file.type === 'image/svg+xml') {
+    const original = await file.text();
+    const sanitized = DOMPurify.sanitize(original, {
+      USE_PROFILES: { svg: true, svgFilters: false },
+      FORBID_TAGS: ['script', 'foreignObject', 'image', 'use', 'a', 'style'],
+      FORBID_ATTR: ['href', 'xlink:href', 'style'],
+    });
+    const parsed = new DOMParser().parseFromString(sanitized, 'image/svg+xml');
+    if (parsed.documentElement.localName !== 'svg' || parsed.querySelector('parsererror')) {
+      throw new Error('Invalid SVG signature.');
+    }
+    stored = new Blob([sanitized], { type: file.type });
+  } else if (!hasFileHeader(file.type, new Uint8Array(await file.slice(0, 16).arrayBuffer()))) {
+    throw new Error('File contents do not match the declared type.');
+  }
   const id = crypto.randomUUID();
   const db = await database();
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction('files', 'readwrite');
-      tx.objectStore('files').put(file, id);
+      tx.objectStore('files').put(stored, id);
       tx.oncomplete = () => resolve();
       tx.onerror = () => reject(new Error('Attachment could not be saved.'));
       tx.onabort = () => reject(new Error('Attachment storage aborted.'));
