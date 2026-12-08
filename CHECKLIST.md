@@ -494,3 +494,18 @@ Documentation does not certify production integration or complete PRD compliance
 - [ ] Confirm approved Vercel runtime or container route and verify live demo URL
 
 Node 20 is end-of-life; ordinary Vercel Node 20 deployments are disabled. No runtime upgrade or production-readiness claim is implied. The remaining frontend gaps and backend dependencies in the preceding audit still apply.
+
+## Step 40A.4 verified checkpoint — 8 December 2026
+
+- [x] 210/210 local automated tests (130 Jest, 7 Vitest, 73 Chromium)
+- [x] All four scoped coverage thresholds above 80%
+- [x] Structured family history, signature preview/print overlay, PDF-only lab reports
+- [x] Multi-department doctor assignment and senior/junior lab approval (demo)
+- [x] Linked lab/room billing, draft refresh, patient visit growth and follow-up calendar (demo)
+- [x] Notification adapter readiness, API error handling and second-hospital UI tests
+- [x] Docker and hosted production baseline on main before PR #9
+- [ ] Final PR #9 remote CI and redeployment
+- [ ] Firefox/WebKit verification and manual accessibility audit
+- [ ] Direct generated PDF download; signed PDF and live integrations need backend contract
+- [ ] Verify branch protection and live acceptance
+- [ ] Technical report and recorded walkthrough

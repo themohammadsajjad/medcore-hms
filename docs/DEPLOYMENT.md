@@ -29,4 +29,4 @@ If the container approach is approved and available, copy the tested Dockerfile 
 
 ## Release evidence
 
-Local regression baseline before this infrastructure batch: 178 passed (110 Jest, 3 Vitest, 65 Playwright). Jest scoped coverage: statements 92.11%, branches 84.74%, functions 90.55%, lines 94.95%. Docker build, remote CI, branch protection, live URL and public smoke tests are pending until actually verified.
+Main baseline `440904b`: GitHub frontend CI and release checks passed; Vercel production deployment was Ready at https://medcore-hms-livid.vercel.app. Root engine declaration allows 20.x or 26.x for Vercel compatibility, while the Docker runtime, CI and local `.nvmrc` retain Node 20. Step 40A.4 feature branch local regression: 210 passed (130 Jest, 7 Vitest, 73 Chromium). Scoped coverage: statements 90.09%, branches 82.22%, functions 89.45%, lines 92.54%. Release checks for feature commit `5501daf` passed. Final head CI, redeployment, live acceptance, cross-browser checks and branch protection still need verification.

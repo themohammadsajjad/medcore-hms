@@ -4,7 +4,7 @@ This is a frontend contract handoff, not deployed Swagger documentation. Endpoin
 
 ## Existing client
 
-`frontend/services/api-client.ts` provides `apiRequest(path, schema, options)` with Zod parsing and `ApiError`. The base URL comes from `NEXT_PUBLIC_API_BASE_URL`. Requests use `credentials: 'include'`, accept JSON, and optionally attach `X-CSRF-Token`. HTTP failures and invalid envelopes are rejected. The parsed return value is the envelope's `data`; pagination metadata is validated but not currently returned to the caller. This is an integration gap for live paginated screens.
+`frontend/services/api-client.ts` provides `apiRequest(path, schema, options)` with Zod parsing and `ApiError`. The base URL comes from `NEXT_PUBLIC_API_BASE_URL`. Requests use `credentials: 'include'`, accept JSON, and optionally attach `X-CSRF-Token`. HTTP failures and invalid envelopes are rejected. The parsed return value is the validated success envelope, including `data` and optional pagination `meta`. Network errors and cancellation handling are implemented. The notification adapter is configurable and disabled in demo mode; confirm the backend event name, payload and authentication contract before enabling it.
 
 Illustrative envelopes (fictional values):
 
