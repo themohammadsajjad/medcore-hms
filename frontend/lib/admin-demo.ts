@@ -43,6 +43,7 @@ export interface AuditRecord {
 export interface AdminData extends ReturnType<typeof createDemoHms> {
   availability?: Availability[];
   clinical?: ClinicalData;
+  notificationReads?: Record<string, string[]>;
   operations?: OperationsData;
   staff: StaffRecord[];
   beds: BedRecord[];
