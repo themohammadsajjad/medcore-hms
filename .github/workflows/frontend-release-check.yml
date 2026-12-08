@@ -43,8 +43,8 @@ jobs:
         run: docker compose build
       - name: Start demo and verify HTTP routes
         run: |
-          docker compose up -d
-          curl --fail --silent --show-error --retry 30 --retry-connrefused --retry-delay 2 http://127.0.0.1:3000/ -o /tmp/medcore-home.html
+          docker compose up -d --wait --wait-timeout 120
+          curl --fail --silent --show-error --retry 5 --retry-all-errors --retry-delay 2 --max-time 15 http://127.0.0.1:3000/ -o /tmp/medcore-home.html
           curl --fail --silent --show-error http://127.0.0.1:3000/login -o /tmp/medcore-login.html
       - name: Container logs on failure
         if: failure()
