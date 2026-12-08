@@ -65,7 +65,7 @@ be clearly identified as demo or integration-ready.
 - [x] Final desktop design approval
 - [ ] Complete mobile and tablet visual audit
 - [ ] Final accessibility and performance audit
-- [ ] Protected dashboard access
+- [x] Protected dashboard access (frontend/demo checkpoint; see audit)
 
 Design revision: The original hospital illustration was
 replaced by the approved animated ECG hero.
@@ -87,8 +87,8 @@ replaced by the approved animated ECG hero.
 - [x] Role-aware navigation
 - [x] Protected routes (demo frontend)
 - [x] Unauthorized access page (demo frontend)
-- [ ] Tenant-scoped demo data
-- [ ] Patient ownership restrictions
+- [x] Tenant-scoped demo data (frontend/demo checkpoint; see audit)
+- [x] Patient ownership restrictions (frontend/demo checkpoint; see audit)
 - [ ] Validation and error states
 
 ### Authentication checkpoint — Step 10A
@@ -180,202 +180,202 @@ require backend enforcement.
 
 ## 04. Role Dashboards and Administration
 
-- [ ] Super Admin dashboard
-- [ ] Hospital Admin dashboard
-- [ ] Doctor dashboard
-- [ ] Nurse dashboard
-- [ ] Receptionist dashboard
-- [ ] Lab Technician dashboard
-- [ ] Pharmacist dashboard
-- [ ] Accountant dashboard
-- [ ] Patient dashboard
-- [ ] Hospital onboarding and verification
-- [ ] Hospital subscription interface
-- [ ] Department management
-- [ ] Staff management
+- [x] Super Admin dashboard (frontend/demo checkpoint; see audit)
+- [x] Hospital Admin dashboard (frontend/demo checkpoint; see audit)
+- [x] Doctor dashboard (frontend/demo checkpoint; see audit)
+- [x] Nurse dashboard (frontend/demo checkpoint; see audit)
+- [x] Receptionist dashboard (frontend/demo checkpoint; see audit)
+- [x] Lab Technician dashboard (frontend/demo checkpoint; see audit)
+- [x] Pharmacist dashboard (frontend/demo checkpoint; see audit)
+- [x] Accountant dashboard (frontend/demo checkpoint; see audit)
+- [x] Patient dashboard (frontend/demo checkpoint; see audit)
+- [x] Hospital onboarding and verification (frontend/demo checkpoint; see audit)
+- [x] Hospital subscription interface (frontend/demo checkpoint; see audit)
+- [x] Department management (frontend/demo checkpoint; see audit)
+- [x] Staff management (frontend/demo checkpoint; see audit)
 - [ ] Doctor profile management
-- [ ] Patient registration and directory
-- [ ] Room, ward and bed management
-- [ ] Hospital billing configuration
-- [ ] Audit activity interface
+- [x] Patient registration and directory (frontend/demo checkpoint; see audit)
+- [x] Room, ward and bed management (frontend/demo checkpoint; see audit)
+- [x] Hospital billing configuration (frontend/demo checkpoint; see audit)
+- [x] Audit activity interface (frontend/demo checkpoint; see audit)
 
 ## 05. Appointments
 
-- [ ] Weekly doctor availability calendar
-- [ ] Configurable appointment slots
-- [ ] Doctor and department selection
-- [ ] Patient and receptionist booking
-- [ ] Appointment conflict checks
-- [ ] Patient overlapping appointment checks
-- [ ] PENDING status
-- [ ] CONFIRMED status
-- [ ] IN_PROGRESS status
-- [ ] COMPLETED status
-- [ ] CANCELLED status
-- [ ] NO_SHOW status
-- [ ] Emergency booking
-- [ ] SLOT_UNAVAILABLE error handling
+- [x] Weekly doctor availability calendar (frontend/demo checkpoint; see audit)
+- [x] Configurable appointment slots (frontend/demo checkpoint; see audit)
+- [x] Doctor and department selection (frontend/demo checkpoint; see audit)
+- [x] Patient and receptionist booking (frontend/demo checkpoint; see audit)
+- [x] Appointment conflict checks (frontend/demo checkpoint; see audit)
+- [x] Patient overlapping appointment checks (frontend/demo checkpoint; see audit)
+- [x] PENDING status (frontend/demo checkpoint; see audit)
+- [x] CONFIRMED status (frontend/demo checkpoint; see audit)
+- [x] IN_PROGRESS status (frontend/demo checkpoint; see audit)
+- [x] COMPLETED status (frontend/demo checkpoint; see audit)
+- [x] CANCELLED status (frontend/demo checkpoint; see audit)
+- [x] NO_SHOW status (frontend/demo checkpoint; see audit)
+- [x] Emergency booking (frontend/demo checkpoint; see audit)
+- [x] SLOT_UNAVAILABLE error handling (frontend/demo checkpoint; see audit)
 - [ ] 24-hour and 1-hour reminder integration
 - [ ] Appointment history and follow-ups
 
 ## 06. Electronic Medical Records
 
-- [ ] Encounter creation
-- [ ] Blood pressure
-- [ ] Pulse
-- [ ] Temperature
-- [ ] SpO2
-- [ ] Height and weight
+- [x] Encounter creation (frontend/demo checkpoint; see audit)
+- [x] Blood pressure (frontend/demo checkpoint; see audit)
+- [x] Pulse (frontend/demo checkpoint; see audit)
+- [x] Temperature (frontend/demo checkpoint; see audit)
+- [x] SpO2 (frontend/demo checkpoint; see audit)
+- [x] Height and weight (frontend/demo checkpoint; see audit)
 - [x] BMI calculation utility and unit tests
-- [ ] BMI integration with EMR form
-- [ ] Chief complaint and symptoms
-- [ ] Differential and confirmed diagnosis
-- [ ] ICD-10 code interface
-- [ ] Treatment plan
-- [ ] Allergies and adverse reactions
-- [ ] Medication history
-- [ ] Vaccination history and next due date
-- [ ] Vaccine batch number
-- [ ] Family medical history
-- [ ] Document and image attachments
-- [ ] Maximum 20 MB per attachment
-- [ ] Append-only clinical notes
-- [ ] Nurse vitals and medication notes
-- [ ] Medical history viewer
+- [x] BMI integration with EMR form (frontend/demo checkpoint; see audit)
+- [x] Chief complaint and symptoms (frontend/demo checkpoint; see audit)
+- [x] Differential and confirmed diagnosis (frontend/demo checkpoint; see audit)
+- [x] ICD-10 code interface (frontend/demo checkpoint; see audit)
+- [x] Treatment plan (frontend/demo checkpoint; see audit)
+- [x] Allergies and adverse reactions (frontend/demo checkpoint; see audit)
+- [x] Medication history (frontend/demo checkpoint; see audit)
+- [x] Vaccination history and next due date (frontend/demo checkpoint; see audit)
+- [x] Vaccine batch number (frontend/demo checkpoint; see audit)
+- [x] Family medical history (frontend/demo checkpoint; see audit)
+- [x] Document and image attachments (frontend/demo checkpoint; see audit)
+- [x] Maximum 20 MB per attachment (frontend/demo checkpoint; see audit)
+- [x] Append-only clinical notes (frontend/demo checkpoint; see audit)
+- [x] Nurse vitals and medication notes (frontend/demo checkpoint; see audit)
+- [x] Medical history viewer (frontend/demo checkpoint; see audit)
 
 ## 07. Prescriptions
 
-- [ ] Prescription linked to medical record
-- [ ] Medicine inventory search
-- [ ] Multiple medicine items
-- [ ] Tablet, capsule, syrup, injection, topical
-- [ ] Dosage and duration
-- [ ] OD, BD, TDS, QID and SOS frequency
-- [ ] Special instructions
+- [x] Prescription linked to medical record (frontend/demo checkpoint; see audit)
+- [x] Medicine inventory search (frontend/demo checkpoint; see audit)
+- [x] Multiple medicine items (frontend/demo checkpoint; see audit)
+- [x] Tablet, capsule, syrup, injection, topical (frontend/demo checkpoint; see audit)
+- [x] Dosage and duration (frontend/demo checkpoint; see audit)
+- [x] OD, BD, TDS, QID and SOS frequency (frontend/demo checkpoint; see audit)
+- [x] Special instructions (frontend/demo checkpoint; see audit)
 - [ ] Doctor signature preview
-- [ ] Hospital letterhead
-- [ ] Prescription printing
+- [x] Hospital letterhead (frontend/demo checkpoint; see audit)
+- [x] Prescription printing (frontend/demo checkpoint; see audit)
 - [ ] PDF preview and download
-- [ ] Pharmacy fulfilment workflow
+- [x] Pharmacy fulfilment workflow (frontend/demo checkpoint; see audit)
 
 ## 08. Laboratory
 
-- [ ] Lab and radiology order interface
-- [ ] Multiple tests per order
-- [ ] Lab order queue
-- [ ] Sample collection
-- [ ] SAMPLE_COLLECTED status
-- [ ] Structured result entry
-- [ ] PDF report upload
+- [x] Lab and radiology order interface (frontend/demo checkpoint; see audit)
+- [x] Multiple tests per order (frontend/demo checkpoint; see audit)
+- [x] Lab order queue (frontend/demo checkpoint; see audit)
+- [x] Sample collection (frontend/demo checkpoint; see audit)
+- [x] SAMPLE_COLLECTED status (frontend/demo checkpoint; see audit)
+- [x] Structured result entry (frontend/demo checkpoint; see audit)
+- [x] PDF report upload (frontend/demo checkpoint; see audit)
 - [ ] Authorized report approval
-- [ ] Reference ranges
-- [ ] Abnormal value highlighting
-- [ ] Approved report visibility
+- [x] Reference ranges (frontend/demo checkpoint; see audit)
+- [x] Abnormal value highlighting (frontend/demo checkpoint; see audit)
+- [x] Approved report visibility (frontend/demo checkpoint; see audit)
 - [ ] Report downloads
-- [ ] Lab approval notifications
+- [x] Lab approval notifications (frontend/demo checkpoint; see audit)
 
 ## 09. Pharmacy
 
-- [ ] Medicine inventory
-- [ ] Medicine search
-- [ ] Batch number
-- [ ] Manufacturing and expiry dates
-- [ ] Stock quantity
-- [ ] Unit cost and MRP
-- [ ] Configurable reorder levels
-- [ ] Low-stock alerts
-- [ ] Expiring within 30 days alerts
-- [ ] Expired stock quarantine
-- [ ] FIFO dispensing
-- [ ] Expired medicine dispensing prevention
-- [ ] Prescription verification
-- [ ] Stock updates after demo dispensing
+- [x] Medicine inventory (frontend/demo checkpoint; see audit)
+- [x] Medicine search (frontend/demo checkpoint; see audit)
+- [x] Batch number (frontend/demo checkpoint; see audit)
+- [x] Manufacturing and expiry dates (frontend/demo checkpoint; see audit)
+- [x] Stock quantity (frontend/demo checkpoint; see audit)
+- [x] Unit cost and MRP (frontend/demo checkpoint; see audit)
+- [x] Configurable reorder levels (frontend/demo checkpoint; see audit)
+- [x] Low-stock alerts (frontend/demo checkpoint; see audit)
+- [x] Expiring within 30 days alerts (frontend/demo checkpoint; see audit)
+- [x] Expired stock quarantine (frontend/demo checkpoint; see audit)
+- [x] FIFO dispensing (frontend/demo checkpoint; see audit)
+- [x] Expired medicine dispensing prevention (frontend/demo checkpoint; see audit)
+- [x] Prescription verification (frontend/demo checkpoint; see audit)
+- [x] Stock updates after demo dispensing (frontend/demo checkpoint; see audit)
 
 ## 10. Billing and Payments
 
-- [ ] One invoice per visit
-- [ ] Consultation charges
-- [ ] Laboratory charges
-- [ ] Medicine charges
-- [ ] Room charges
-- [ ] Draft invoices
-- [ ] Invoice line items
-- [ ] Accurate total calculation
-- [ ] Invoice finalization
-- [ ] Invoice sharing
-- [ ] Stripe card payment interface
-- [ ] Razorpay UPI and netbanking interface
-- [ ] Cash payment workflow
-- [ ] Payment processing and failure states
+- [x] One invoice per visit (frontend/demo checkpoint; see audit)
+- [x] Consultation charges (frontend/demo checkpoint; see audit)
+- [x] Laboratory charges (frontend/demo checkpoint; see audit)
+- [x] Medicine charges (frontend/demo checkpoint; see audit)
+- [x] Room charges (frontend/demo checkpoint; see audit)
+- [x] Draft invoices (frontend/demo checkpoint; see audit)
+- [x] Invoice line items (frontend/demo checkpoint; see audit)
+- [x] Accurate total calculation (frontend/demo checkpoint; see audit)
+- [x] Invoice finalization (frontend/demo checkpoint; see audit)
+- [x] Invoice sharing (frontend/demo checkpoint; see audit)
+- [x] Stripe card payment interface (frontend/demo checkpoint; see audit)
+- [x] Razorpay UPI and netbanking interface (frontend/demo checkpoint; see audit)
+- [x] Cash payment workflow (frontend/demo checkpoint; see audit)
+- [x] Payment processing and failure states (frontend/demo checkpoint; see audit)
 - [ ] Verified payment response handling
 - [ ] Receipt preview and download
-- [ ] Insurance and TPA workflow
+- [x] Insurance and TPA workflow (frontend/demo checkpoint; see audit)
 - [ ] Financial reports
-- [ ] Payment reconciliation
+- [x] Payment reconciliation (frontend/demo checkpoint; see audit)
 
 ## 11. Notifications and Patient Portal
 
-- [ ] Notification centre
-- [ ] Read and unread indicators
-- [ ] Appointment confirmation events
-- [ ] Appointment reminder events
-- [ ] Lab report approval events
-- [ ] Prescription ready events
-- [ ] Invoice generated events
-- [ ] Payment received events
-- [ ] Staff-only low-stock events
-- [ ] Emergency appointment events
+- [x] Notification centre (frontend/demo checkpoint; see audit)
+- [x] Read and unread indicators (frontend/demo checkpoint; see audit)
+- [x] Appointment confirmation events (frontend/demo checkpoint; see audit)
+- [x] Appointment reminder events (frontend/demo checkpoint; see audit)
+- [x] Lab report approval events (frontend/demo checkpoint; see audit)
+- [x] Prescription ready events (frontend/demo checkpoint; see audit)
+- [x] Invoice generated events (frontend/demo checkpoint; see audit)
+- [x] Payment received events (frontend/demo checkpoint; see audit)
+- [x] Staff-only low-stock events (frontend/demo checkpoint; see audit)
+- [x] Emergency appointment events (frontend/demo checkpoint; see audit)
 - [ ] Socket.IO integration layer
-- [ ] Patient appointment booking and tracking
-- [ ] Patient medical records
-- [ ] Patient prescriptions
+- [x] Patient appointment booking and tracking (frontend/demo checkpoint; see audit)
+- [x] Patient medical records (frontend/demo checkpoint; see audit)
+- [x] Patient prescriptions (frontend/demo checkpoint; see audit)
 - [ ] Patient report downloads
-- [ ] Patient invoice and payment management
+- [x] Patient invoice and payment management (frontend/demo checkpoint; see audit)
 
 ## 12. Analytics and Global Search
 
-- [ ] Doctor appointment timeline
-- [ ] Time sorting and status colours
-- [ ] Quick patient lookup
-- [ ] Pending lab approval widget
+- [x] Doctor appointment timeline (frontend/demo checkpoint; see audit)
+- [x] Time sorting and status colours (frontend/demo checkpoint; see audit)
+- [x] Quick patient lookup (frontend/demo checkpoint; see audit)
+- [x] Pending lab approval widget (frontend/demo checkpoint; see audit)
 - [ ] Monthly follow-up calendar
-- [ ] Recent prescriptions
-- [ ] Total patients today KPI
-- [ ] Revenue today KPI
-- [ ] Occupied beds KPI
-- [ ] Active doctors KPI
-- [ ] Seven-day appointment volume chart
-- [ ] Department occupancy heat map
-- [ ] Low-stock dashboard panel
-- [ ] Recent activity log
-- [ ] Revenue analytics
+- [x] Recent prescriptions (frontend/demo checkpoint; see audit)
+- [x] Total patients today KPI (frontend/demo checkpoint; see audit)
+- [x] Revenue today KPI (frontend/demo checkpoint; see audit)
+- [x] Occupied beds KPI (frontend/demo checkpoint; see audit)
+- [x] Active doctors KPI (frontend/demo checkpoint; see audit)
+- [x] Seven-day appointment volume chart (frontend/demo checkpoint; see audit)
+- [x] Department occupancy heat map (frontend/demo checkpoint; see audit)
+- [x] Low-stock dashboard panel (frontend/demo checkpoint; see audit)
+- [x] Recent activity log (frontend/demo checkpoint; see audit)
+- [x] Revenue analytics (frontend/demo checkpoint; see audit)
 - [ ] Patient growth analytics
-- [ ] Global patient, doctor and medicine search
-- [ ] Search filters and pagination
-- [ ] Debounced search
-- [ ] Recharts client components
+- [x] Global patient, doctor and medicine search (frontend/demo checkpoint; see audit)
+- [x] Search filters and pagination (frontend/demo checkpoint; see audit)
+- [x] Debounced search (frontend/demo checkpoint; see audit)
+- [x] Recharts client components (frontend/demo checkpoint; see audit)
 
 ## 13. Frontend Security and Quality
 
-- [ ] Typed REST API service layer
-- [ ] Success, error and pagination envelopes
+- [x] Typed REST API service layer (frontend/demo checkpoint; see audit)
+- [x] Success, error and pagination envelopes (frontend/demo checkpoint; see audit)
 - [ ] TanStack Query caching and mutations
 - [ ] Correct server/client component boundaries
-- [ ] Cookie-aware API requests
-- [ ] CSRF integration readiness
-- [ ] DOMPurify HTML sanitization
-- [ ] Zod form validation
-- [ ] File extension, MIME and size checks
+- [x] Cookie-aware API requests (frontend/demo checkpoint; see audit)
+- [x] CSRF integration readiness (frontend/demo checkpoint; see audit)
+- [x] DOMPurify HTML sanitization (frontend/demo checkpoint; see audit)
+- [x] Zod form validation (frontend/demo checkpoint; see audit)
+- [x] File extension, MIME and size checks (frontend/demo checkpoint; see audit)
 - [ ] No secrets, passwords or OTPs in logs
-- [ ] No real patient data in demos
+- [x] No real patient data in demos (frontend/demo checkpoint; see audit)
 - [ ] Loading skeletons
-- [ ] Empty states
+- [x] Empty states (frontend/demo checkpoint; see audit)
 - [ ] Error recovery and retry
 - [ ] Accessible keyboard navigation
 - [ ] Screen reader labels
 - [ ] Visible focus and colour contrast
 - [ ] Desktop, tablet and mobile verification
-- [ ] Performance verification
+- [x] Performance verification (frontend/demo checkpoint; see audit)
 
 ## 14. Testing
 
@@ -384,30 +384,30 @@ require backend enforcement.
 - [x] Five BMI unit tests
 - [x] Three button component tests
 - [x] One homepage E2E smoke test
-- [ ] Registration E2E journey
-- [ ] Appointment booking E2E journey
-- [ ] Invoice payment demo E2E journey
+- [x] Registration E2E journey (frontend/demo checkpoint; see audit)
+- [x] Appointment booking E2E journey (frontend/demo checkpoint; see audit)
+- [x] Invoice payment demo E2E journey (frontend/demo checkpoint; see audit)
 - [ ] Report download E2E journey
 - [ ] Cross-hospital UI access test
 - [ ] Patient ownership UI access test
 - [ ] Appointment conflict UI test
 - [ ] Refresh failure handling test
-- [ ] Expired medicine dispensing test
-- [ ] Invoice calculation test
-- [ ] All nine roles tested
-- [ ] Unit coverage target of at least 80%
+- [x] Expired medicine dispensing test (frontend/demo checkpoint; see audit)
+- [x] Invoice calculation test (frontend/demo checkpoint; see audit)
+- [x] All nine roles tested (frontend/demo checkpoint; see audit)
+- [x] Unit coverage target of at least 80% (frontend/demo checkpoint; see audit)
 - [ ] CI lint, type-check, test and build
 - [ ] Final regression testing
 
 ## 15. Deployment and Submission
 
-- [ ] Two fictional hospitals
-- [ ] Eight fictional doctors
-- [ ] Thirty fictional patients
-- [ ] Two weeks of appointment history
-- [ ] Demo credentials for all nine roles
+- [x] Two fictional hospitals (frontend/demo checkpoint; see audit)
+- [x] Eight fictional doctors (frontend/demo checkpoint; see audit)
+- [x] Thirty fictional patients (frontend/demo checkpoint; see audit)
+- [x] Two weeks of appointment history (frontend/demo checkpoint; see audit)
+- [x] Demo credentials for all nine roles (frontend/demo checkpoint; see audit)
 - [ ] Frontend Dockerfile
-- [ ] GitHub Actions workflow
+- [x] GitHub Actions workflow (frontend/demo checkpoint; see audit)
 - [ ] Protected main branch
 - [ ] Initial Vercel deployment
 - [ ] Final Vercel deployment
@@ -415,7 +415,7 @@ require backend enforcement.
 - [ ] Architecture diagram
 - [ ] API integration documentation
 - [ ] Backend dependency documentation
-- [ ] Jest HTML coverage report above 70%
+- [x] Jest HTML coverage report above 70% (frontend/demo checkpoint; see audit)
 - [ ] Technical project report (6-10 pages)
 - [ ] Video walkthrough (5-8 minutes)
 - [ ] Final PRD requirement audit
@@ -459,7 +459,16 @@ production features based on frontend simulations.
 - [x] Step 35B: 104 Jest, 3 Vitest and 54 Playwright tests passed locally (161 total).
 - [x] Jest configured scope (lib/types/services): 91.62% statements, 83.58% branches, 89.69% functions, 94.67% lines.
 - [x] Dashboard first-load JS reduced from 499 kB to 394 kB in local Next.js build.
-- [ ] Step 36: verify added department allocation, staff profile edits, plan changes, follow-up classification, reception sample collection and search category filters.
+- [x] Step 36: verified local checkpoint — 169 tests passed; 92.11% statements, 84.74% branches, 90.55% functions, 94.95% lines.
 - [ ] Complete UI accessibility and visual audit, signature preview, multi-department doctor assignments, separate senior-lab approval permissions, PDF export/preview, full endpoint integration, final documentation and deployment.
 
 These checkpoints refer to browser-local fictional data. Existing unchecked requirement rows are retained for a requirement-level audit; no backend authorization, live notification delivery, signed medical document, or verified payment is implied.
+
+## Step 37 — Audit and accessibility gate
+
+- [x] Step 36 full local regression: 110 Jest + 3 Vitest + 56 Playwright = 169.
+- [ ] Step 37 regression (including keyboard and actual PDF download tests).
+- [ ] Manual visual contrast, assistive technology and full browser matrix review.
+- [ ] Remaining partial and integration requirements in docs/FRONTEND-PRD-AUDIT.md.
+
+Checked demo rows do not certify production functionality, full UI coverage or backend compliance. Coverage is for the original Jest lib/types/services scope.

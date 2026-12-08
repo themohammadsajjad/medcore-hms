@@ -253,6 +253,7 @@ export function DashboardShell({
           </header>
           <main
             id="dashboard-content"
+            tabIndex={-1}
             className="mx-auto max-w-[1440px] px-4 py-6 sm:px-7 lg:px-9 lg:py-9"
           >
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-5 text-amber-900">
