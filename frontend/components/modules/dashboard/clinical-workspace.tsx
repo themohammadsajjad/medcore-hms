@@ -5,6 +5,8 @@ import type { User } from '@medcore/types';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { useHmsStore } from '@/store/hms-store';
+import { operations } from '@/lib/operations-demo';
+import { localDay } from '@/lib/appointment-demo';
 import { useNotificationStore } from '@/store/notification-store';
 import { type WorkspaceSection } from '@/lib/permissions';
 import { calculateBMI } from '@/lib/bmi';
@@ -661,7 +663,19 @@ export function ClinicalWorkspace({ user, section }: { user: User; section: Work
             ))}
             <datalist id="demo-medicines">
               {MEDICINES.map((m) => (
-                <option key={m} value={m} />
+                <option
+                  key={m}
+                  value={m}
+                  label={`${operations(data, localDay())
+                    .batches.filter(
+                      (b) =>
+                        b.hospitalId === user.hospitalId &&
+                        b.medicine === m &&
+                        b.expiry > localDay() &&
+                        b.manufactured <= localDay(),
+                    )
+                    .reduce((n, b) => n + b.quantity, 0)} units available`}
+                />
               ))}
             </datalist>
             <Button

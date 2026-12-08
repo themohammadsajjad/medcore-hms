@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { AppointmentWorkspace } from './appointment-workspace';
 import { ClinicalWorkspace, isClinicalWorkspace } from './clinical-workspace';
+import { OperationsWorkspace, isOperationsWorkspace } from './operations-workspace';
 import { AppointmentOverview } from './appointment-overview';
 import { AdminWorkspace, isAdminWorkspace } from './admin-workspace';
 import { useEffect } from 'react';
@@ -387,6 +388,8 @@ export function DashboardShell({
                   </section>
                 ) : section === 'appointments' || section === 'availability' ? (
                   <AppointmentWorkspace key={user.id + section} user={user} section={section} />
+                ) : isOperationsWorkspace(user, section) ? (
+                  <OperationsWorkspace key={user.id + section} user={user} section={section} />
                 ) : isClinicalWorkspace(section) ? (
                   <ClinicalWorkspace key={user.id + section} user={user} section={section} />
                 ) : isAdminWorkspace(user, section) ? (
