@@ -41,6 +41,8 @@ export interface Invoice {
   lines: InvoiceLine[];
   status: 'DRAFT' | 'FINALIZED' | 'PAID';
   shared: boolean;
+  finalizedAt?: string;
+  sharedAt?: string;
   payment?: {
     method: 'CARD' | 'UPI' | 'NETBANKING' | 'CASH';
     reference: string;
@@ -501,14 +503,14 @@ export function finalizeInvoice(data: AdminData, user: User, id: string, today: 
   if (!canBill(user)) throw Error('Access denied.');
   return changeInvoice(refreshDraftInvoice(data, user, id, today), user, id, today, (i) => {
     if (i.status !== 'DRAFT') throw Error('Invoice is not a draft.');
-    return { ...i, status: 'FINALIZED' };
+    return { ...i, status: 'FINALIZED', finalizedAt: new Date().toISOString() };
   });
 }
 export function shareInvoice(data: AdminData, user: User, id: string, today: string): AdminData {
   if (!canBill(user)) throw Error('Access denied.');
   return changeInvoice(data, user, id, today, (i) => {
     if (i.status === 'DRAFT') throw Error('Finalize before sharing.');
-    return { ...i, shared: true };
+    return { ...i, shared: true, sharedAt: i.sharedAt ?? new Date().toISOString() };
   });
 }
 export function demoPayment(

@@ -260,7 +260,8 @@ export function LoginForm({ initialRole }: { initialRole?: Role }) {
         <p className="mt-3 text-xs leading-5 text-editorial-muted">
           Fictional accounts only. Do not enter real patient or hospital credentials. The Lab
           Technician shortcut is a senior demo account. For a junior technician, enter
-          junior.lab@medcore.example with the same demo password.
+          junior.lab@medcore.example with the same demo password. For the second hospital, use
+          hillview.receptionist@medcore.example.
         </p>
       </div>
     </div>

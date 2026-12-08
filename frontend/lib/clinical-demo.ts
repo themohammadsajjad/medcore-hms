@@ -108,6 +108,7 @@ export interface LabOrder extends ClinicalScope {
   status: 'ORDERED' | 'SAMPLE_COLLECTED' | 'RESULT_ENTERED' | 'APPROVED';
   attachment?: Attachment;
   approvedBy?: string;
+  approvedAt?: string;
 }
 export interface ClinicalData {
   encounters: Encounter[];
@@ -293,6 +294,7 @@ export function advanceLab(
   action: 'collect' | 'result' | 'approve',
   raw: unknown,
   attachment?: Attachment,
+  at = new Date().toISOString(),
 ): AdminData {
   if (user.role !== 'LAB_TECHNICIAN' && !(user.role === 'RECEPTIONIST' && action === 'collect'))
     throw new Error('Access denied.');
@@ -323,7 +325,7 @@ export function advanceLab(
       status: 'RESULT_ENTERED',
     };
   } else if (action === 'approve' && row.status === 'RESULT_ENTERED')
-    next = { ...row, status: 'APPROVED', approvedBy: user.id };
+    next = { ...row, status: 'APPROVED', approvedBy: user.id, approvedAt: at };
   else throw new Error('Invalid laboratory transition.');
   return {
     ...data,

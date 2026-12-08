@@ -203,6 +203,7 @@ export function bookAppointment(
     hospitalId: user.hospitalId,
     durationMinutes: availability.durationMinutes,
     status: 'PENDING',
+    createdAt: (now ?? new Date()).toISOString(),
   };
   return {
     ...data,
@@ -233,13 +234,16 @@ export function changeAppointmentStatus(
   user: User,
   id: string,
   status: AppointmentStatus,
+  at = new Date().toISOString(),
 ): AdminData {
   const a = data.appointments.find((r) => r.id === id);
   if (!a || !allowedTransitions(user, a).includes(status))
     throw new Error('Invalid or unauthorized appointment transition.');
   return {
     ...data,
-    appointments: data.appointments.map((r) => (r.id === id ? { ...r, status } : r)),
+    appointments: data.appointments.map((r) =>
+      r.id === id ? { ...r, status, statusUpdatedAt: at } : r,
+    ),
   };
 }
 export function reminderTimes(a: DemoAppointment) {

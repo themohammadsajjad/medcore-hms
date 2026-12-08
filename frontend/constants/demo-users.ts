@@ -25,6 +25,13 @@ export const DEMO_ACCOUNTS: User[] = [
     hospitalId: 'demo-hospital-01',
     labApproval: false,
   },
+  {
+    id: 'demo-hillview-receptionist',
+    name: 'Demo Hillview Receptionist',
+    email: 'hillview.receptionist@medcore.example',
+    role: 'RECEPTIONIST',
+    hospitalId: 'demo-hospital-02',
+  },
 ];
 
 export function authenticateDemo(email: string, password: string) {
