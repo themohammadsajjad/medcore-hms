@@ -45,7 +45,7 @@ export async function storeFile(
   }
   return { id, name: file.name, type: file.type, size: file.size };
 }
-export async function downloadAttachment(file: Attachment) {
+export async function readAttachmentBlob(file: Attachment): Promise<Blob> {
   const db = await database();
   try {
     const blob = await new Promise<Blob>((resolve, reject) => {
@@ -56,18 +56,22 @@ export async function downloadAttachment(file: Attachment) {
           : reject(new Error('Attachment is unavailable in this browser.'));
       req.onerror = () => reject(new Error('Attachment could not be loaded.'));
     });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = file.name;
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(url), 1000);
+    return blob;
   } finally {
     db.close();
   }
 }
+export async function downloadAttachment(file: Attachment) {
+  const blob = await readAttachmentBlob(file);
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = file.name;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
 // Use text nodes rather than injecting clinical notes as HTML.
-export function printClinical(title: string, lines: string[]) {
+export function printClinical(title: string, lines: string[], signatureUrl?: string) {
   const win = window.open('', '_blank', 'width=850,height=900');
   if (!win) throw new Error('Allow popups to print or save a PDF.');
   win.opener = null;
@@ -80,5 +84,21 @@ export function printClinical(title: string, lines: string[]) {
     p.textContent = line;
     win.document.body.append(p);
   }
-  win.print();
+  if (!signatureUrl) {
+    win.print();
+    return;
+  }
+  // Wait for the stored signature image before opening the print dialog.
+  const caption = win.document.createElement('p');
+  caption.textContent = 'Fictional doctor signature image — not a cryptographic signature.';
+  const signature = win.document.createElement('img');
+  signature.alt = 'Fictional doctor signature';
+  signature.style.maxWidth = '220px';
+  signature.style.maxHeight = '100px';
+  signature.onload = () => win.print();
+  signature.onerror = () => {
+    caption.textContent = 'Signature image could not be loaded. Close this preview and try again.';
+  };
+  win.document.body.append(caption, signature);
+  signature.src = signatureUrl;
 }
