@@ -7,6 +7,33 @@ import { localDay } from '@/lib/appointment-demo';
 import type { WorkspaceSection } from '@/lib/permissions';
 import type { Notification } from '@/store/notification-store';
 
+// Count distinct patients with completed visits, not registrations with unknown dates.
+export function patientVisitGrowth(data: AdminData, user: User, today: string) {
+  if (
+    !['SUPER_ADMIN', 'HOSPITAL_ADMIN'].includes(user.role) ||
+    (!user.hospitalId && user.role !== 'SUPER_ADMIN')
+  )
+    return null;
+  const count = (from: string, to: string) =>
+    new Set(
+      data.appointments
+        .filter(
+          (a) =>
+            (user.role === 'SUPER_ADMIN' || a.hospitalId === user.hospitalId) &&
+            a.status === 'COMPLETED' &&
+            a.date >= from &&
+            a.date <= to,
+        )
+        .map((a) => a.patientId),
+    ).size;
+  const current = count(shiftDay(today, -29), today);
+  const previous = count(shiftDay(today, -59), shiftDay(today, -30));
+  return {
+    current,
+    previous,
+    percent: previous === 0 ? null : ((current - previous) / previous) * 100,
+  };
+}
 export function workspaceInsights(data: AdminData, user: User, today: string) {
   const platform = user.role === 'SUPER_ADMIN';
   const inScope = (r: { hospitalId: string }) => platform || r.hospitalId === user.hospitalId;

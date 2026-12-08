@@ -288,6 +288,7 @@ export function DepartmentOccupancy({ user }: { user: User }) {
 export function FollowUpPanel({ user }: { user: User }) {
   const data = useHmsStore((s) => s.data);
   const today = localDay();
+  const [month, setMonth] = useState(today.slice(0, 7));
   const visits = data.appointments
     .filter(
       (a) =>
@@ -301,6 +302,55 @@ export function FollowUpPanel({ user }: { user: User }) {
   return (
     <section className={panel}>
       <h3 className="font-semibold">Upcoming follow-ups</h3>
+      <label className="mt-3 block text-sm">
+        Follow-up calendar month
+        <Input
+          type="month"
+          className="mt-1"
+          value={month}
+          onChange={(e) => setMonth(e.target.value || today.slice(0, 7))}
+        />
+      </label>
+      <div
+        className="mt-3 grid grid-cols-7 gap-1 text-center text-xs"
+        aria-label="Monthly follow-up calendar"
+      >
+        {['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'].map((day) => (
+          <span key={day} className="py-1 font-medium">
+            {day}
+          </span>
+        ))}
+        {Array.from({ length: new Date(month + '-01T00:00:00Z').getUTCDay() }, (_, i) => (
+          <span key={'blank' + i} />
+        ))}
+        {Array.from(
+          {
+            length: new Date(
+              Date.UTC(Number(month.slice(0, 4)), Number(month.slice(5, 7)), 0),
+            ).getUTCDate(),
+          },
+          (_, i) => {
+            const date = month + '-' + String(i + 1).padStart(2, '0');
+            const count = visits.filter((v) => v.date === date).length;
+            return (
+              <span
+                key={date}
+                aria-label={date + ': ' + count + ' follow-ups'}
+                className={
+                  'rounded-md p-1 ' +
+                  (count ? 'bg-rose-100 font-semibold text-rose-900' : 'bg-slate-50 text-slate-700')
+                }
+              >
+                {i + 1}
+                {count > 0 && <small className="block">{count}</small>}
+              </span>
+            );
+          },
+        )}
+      </div>
+      <p className="mt-3 text-xs text-slate-600">
+        Highlighted days show upcoming follow-up visits. All upcoming visits are listed below.
+      </p>
       {visits.length ? (
         <ul className="mt-3 divide-y">
           {visits.map((a) => (

@@ -26,6 +26,7 @@ export interface DispenseRecord {
   lines: { batchId: string; medicine: string; quantity: number; unitPaise: number }[];
 }
 export interface InvoiceLine {
+  sourceId?: string;
   category: 'CONSULTATION' | 'LAB' | 'MEDICINE' | 'ROOM';
   description: string;
   quantity: number;
@@ -56,7 +57,16 @@ export interface Claim {
   reference: string;
   status: 'SUBMITTED' | 'APPROVED' | 'REJECTED';
 }
+export interface VisitServiceCharge {
+  id: string;
+  appointmentId: string;
+  hospitalId: string;
+  patientId: string;
+  recordedAt: string;
+  line: InvoiceLine;
+}
 export interface OperationsData {
+  serviceCharges?: VisitServiceCharge[];
   batches: MedicineBatch[];
   dispensing: DispenseRecord[];
   invoices: Invoice[];
@@ -257,6 +267,100 @@ const lineSchema = z.object({
   quantity: count,
   price: amount,
 });
+// Record the verified service and its rate, rather than inventing a tariff or a room stay.
+export function recordVisitCharge(
+  data: AdminData,
+  user: User,
+  appointmentId: string,
+  raw: unknown,
+  today: string,
+  at: string,
+): AdminData {
+  if (!canBill(user)) throw Error('Access denied.');
+  const visit = data.appointments.find(
+    (a) => a.id === appointmentId && a.hospitalId === user.hospitalId && a.status === 'COMPLETED',
+  );
+  if (!visit) throw Error('Select a completed visit in your hospital.');
+  const o = operations(data, today);
+  const invoice = o.invoices.find(
+    (i) => i.appointmentId === visit.id && i.hospitalId === visit.hospitalId,
+  );
+  if (invoice && invoice.status !== 'DRAFT') throw Error('Finalized invoice is immutable.');
+  const v = z
+    .discriminatedUnion('category', [
+      z.object({
+        category: z.literal('LAB'),
+        orderId: z.string().min(1),
+        price: z
+          .union([z.number(), z.string().trim().min(1)])
+          .transform(Number)
+          .pipe(z.number().finite().min(0).max(1000000)),
+      }),
+      z.object({ category: z.literal('ROOM'), days: count }),
+    ])
+    .parse(raw);
+  let line: InvoiceLine;
+  if (v.category === 'LAB') {
+    const c = clinical(data);
+    const order = c.labOrders.find(
+      (r) =>
+        r.id === v.orderId &&
+        r.hospitalId === visit.hospitalId &&
+        r.patientId === visit.patientId &&
+        r.status === 'APPROVED' &&
+        c.encounters.some(
+          (e) =>
+            e.id === r.encounterId &&
+            e.appointmentId === visit.id &&
+            e.hospitalId === visit.hospitalId &&
+            e.patientId === visit.patientId,
+        ),
+    );
+    if (!order) throw Error('Select an approved order linked to this visit.');
+    line = {
+      sourceId: 'lab:' + order.id,
+      category: 'LAB',
+      description: 'Approved lab order: ' + order.tests.map((t) => t.name).join(', '),
+      quantity: 1,
+      unitPaise: Math.round(v.price * 100),
+    };
+  } else {
+    const config = data.billingConfigs.find((c) => c.hospitalId === visit.hospitalId);
+    if (!config) throw Error('Configure hospital billing first.');
+    line = {
+      sourceId: 'room:' + visit.id,
+      category: 'ROOM',
+      description: 'Verified room stay',
+      quantity: v.days,
+      unitPaise: Math.round(config.roomPerDay * 100),
+    };
+  }
+  if (invoice?.lines.some((l) => l.category === line.category && !l.sourceId))
+    throw Error('This draft already contains manual charges for this category.');
+  if (
+    o.serviceCharges?.some(
+      (r) => r.hospitalId === visit.hospitalId && r.line.sourceId === line.sourceId,
+    )
+  )
+    throw Error('Service charge already recorded.');
+  return {
+    ...data,
+    operations: {
+      ...o,
+      serviceCharges: [
+        ...(o.serviceCharges ?? []),
+        {
+          id: line.sourceId!,
+          appointmentId: visit.id,
+          hospitalId: visit.hospitalId,
+          patientId: visit.patientId,
+          recordedAt: at,
+          line,
+        },
+      ],
+    },
+  };
+}
 export function createInvoice(
   data: AdminData,
   user: User,
@@ -292,6 +396,16 @@ export function createInvoice(
   const extra = z.array(lineSchema).max(20).parse(raw);
   const config = data.billingConfigs.find((c) => c.hospitalId === visit.hospitalId);
   if (!config) throw Error('Configure hospital billing first.');
+  const serviceLines = (o.serviceCharges ?? [])
+    .filter(
+      (r) =>
+        r.appointmentId === visit.id &&
+        r.hospitalId === visit.hospitalId &&
+        r.patientId === visit.patientId,
+    )
+    .map((r) => r.line);
+  if (extra.some((l) => serviceLines.some((a) => a.category === l.category)))
+    throw Error('Do not duplicate recorded service charges with manual charges.');
   const lines: InvoiceLine[] = [
     {
       category: 'CONSULTATION',
@@ -309,6 +423,7 @@ export function createInvoice(
           unitPaise: l.unitPaise,
         })),
       ),
+    ...serviceLines,
     ...extra.map((l) => ({
       category: l.category,
       description: l.description,
@@ -352,9 +467,39 @@ function changeInvoice(
     operations: { ...o, invoices: o.invoices.map((i) => (i.id === id ? next : i)) },
   };
 }
+// Rebuild linked lines without changing the invoice ID or discarding legacy manual charges.
+export function refreshDraftInvoice(
+  data: AdminData,
+  user: User,
+  id: string,
+  today: string,
+): AdminData {
+  if (!canBill(user)) throw Error('Access denied.');
+  const row = visibleInvoices(data, user, today).find((i) => i.id === id);
+  if (!row || row.status !== 'DRAFT') throw Error('Select a draft invoice.');
+  const o = operations(data, today);
+  const without = {
+    ...data,
+    operations: { ...o, invoices: o.invoices.filter((i) => i.id !== id) },
+  };
+  const rebuilt = createInvoice(without, user, row.appointmentId, [], id, today, row.at);
+  const fresh = operations(rebuilt, today).invoices.find((i) => i.id === id)!;
+  const manual = row.lines.filter((l) => ['LAB', 'ROOM'].includes(l.category) && !l.sourceId);
+  if (manual.some((l) => fresh.lines.some((a) => a.sourceId && a.category === l.category)))
+    throw Error('Do not duplicate recorded service charges with manual charges.');
+  return {
+    ...data,
+    operations: {
+      ...o,
+      invoices: o.invoices.map((i) =>
+        i.id === id ? { ...i, lines: [...fresh.lines, ...manual] } : i,
+      ),
+    },
+  };
+}
 export function finalizeInvoice(data: AdminData, user: User, id: string, today: string): AdminData {
   if (!canBill(user)) throw Error('Access denied.');
-  return changeInvoice(data, user, id, today, (i) => {
+  return changeInvoice(refreshDraftInvoice(data, user, id, today), user, id, today, (i) => {
     if (i.status !== 'DRAFT') throw Error('Invoice is not a draft.');
     return { ...i, status: 'FINALIZED' };
   });

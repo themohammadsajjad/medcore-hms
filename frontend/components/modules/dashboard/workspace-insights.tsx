@@ -18,6 +18,7 @@ import { localDay } from '@/lib/appointment-demo';
 import { money } from '@/lib/operations-demo';
 import {
   workspaceInsights,
+  patientVisitGrowth,
   workspaceSearch,
   workflowNotifications,
 } from '@/lib/workspace-insights';
@@ -189,6 +190,7 @@ export function OperationalOverview({
   const data = useHmsStore((s) => s.data);
   const today = localDay();
   const v = workspaceInsights(data, user, today);
+  const growth = patientVisitGrowth(data, user, today);
   const financial = ['SUPER_ADMIN', 'HOSPITAL_ADMIN', 'ACCOUNTANT'].includes(user.role);
   const admin = ['SUPER_ADMIN', 'HOSPITAL_ADMIN'].includes(user.role);
   const doctor = user.role === 'DOCTOR';
@@ -224,6 +226,27 @@ export function OperationalOverview({
           <TrendChart data={v.trend} field="revenue" label="Seven-day demo revenue (INR)" />
           <TrendChart data={v.trend} field="patients" label="Patients seen per day" />
         </div>
+      )}
+      {growth && (
+        <section className={panel}>
+          <h3 className="font-semibold">30-day patient visit growth</h3>
+          <p className="mt-1 text-sm text-slate-600">
+            Distinct patients with completed visits, compared with the preceding 30 days.
+          </p>
+          <div className="mt-3 grid grid-cols-2 gap-3 text-sm">
+            <div>
+              Current period<p className="text-2xl font-semibold">{growth.current}</p>
+            </div>
+            <div>
+              Previous period<p className="text-2xl font-semibold">{growth.previous}</p>
+            </div>
+          </div>
+          <p className="mt-3 text-sm">
+            {growth.percent === null
+              ? 'Growth unavailable: no patients in the previous period.'
+              : growth.percent.toFixed(1) + '% change in completed-visit patients'}
+          </p>
+        </section>
       )}
       {admin && <DepartmentOccupancy user={user} />}
       {doctor && <FollowUpPanel user={user} />}
